@@ -1,21 +1,21 @@
 import arcade
-import arcade.gui
+import data.ui_style as UIStyle
+from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout, UIImage
 from escape.level_select import LevelSelectView
 
 class MainMenu(arcade.View):
     def __init__(self):
         super().__init__()
-        self.manager = arcade.gui.UIManager()
-        self.sprite_list = arcade.SpriteList()
+        self.manager = UIManager()
 
-        play = arcade.gui.UIFlatButton(text="Play", width=320)
-        controls = arcade.gui.UIFlatButton(text="Controls", width=320)
-        tutorial = arcade.gui.UIFlatButton(text="Tutorial", width=320)
-        options = arcade.gui.UIFlatButton(text="Options", width=320)
-        exit = arcade.gui.UIFlatButton(text="Exit", width=320)
-        self.grid = arcade.gui.UIGridLayout(
-            column_count=1, row_count=5, horizontal_spacing=0, vertical_spacing=20
-        )
+        play = UIStyle.AdjustedFlatButton(text="Play", width=320, style=UIStyle.button_style)
+        controls = UIStyle.AdjustedFlatButton(text="Controls", width=320, style=UIStyle.button_style)
+        tutorial = UIStyle.AdjustedFlatButton(text="Tutorial", width=320, style=UIStyle.button_style)
+        options = UIStyle.AdjustedFlatButton(text="Options", width=320, style=UIStyle.button_style)
+        exit = UIStyle.AdjustedFlatButton(text="Exit", width=320, style=UIStyle.button_style)
+        self.grid = UIGridLayout(column_count=1, row_count=5, horizontal_spacing=0, vertical_spacing=30)
+        title_texture = arcade.load_texture("resources/images/title.png")
+        title = UIImage(texture=title_texture, width=916, height=62)
 
         self.grid.add(play, column=0, row=0)
         self.grid.add(controls, column=0, row=1)
@@ -23,12 +23,9 @@ class MainMenu(arcade.View):
         self.grid.add(options, column=0, row=3)
         self.grid.add(exit, column=0, row=4)
 
-        self.anchor = self.manager.add(arcade.gui.UIAnchorLayout())
-        self.anchor.add(
-            anchor_x="center_x",
-            anchor_y="center_y",
-            child=self.grid,
-        )
+        self.anchor = self.manager.add(UIAnchorLayout())
+        self.anchor.add(anchor_x="center_x", anchor_y="center_y", align_y=-60, child=self.grid)
+        self.anchor.add(anchor_x="center_x", anchor_y="center_y", align_y=240, child=title)
 
         @play.event("on_click")
         def on_click_play_button(event):
@@ -52,7 +49,6 @@ class MainMenu(arcade.View):
             arcade.exit()
 
     def on_show_view(self):
-        arcade.set_background_color(arcade.color.AERO_BLUE)
         self.manager.enable()
 
     def on_hide_view(self):
@@ -61,8 +57,8 @@ class MainMenu(arcade.View):
     def on_draw(self):
         self.clear()
         self.window.player.draw(0, 0, 1280, 720)
-        self.sprite_list.draw()
         self.manager.draw()
+        self.window.manager.draw()
 
     def on_update(self, delta_time):
         self.window.player.update(delta_time)
