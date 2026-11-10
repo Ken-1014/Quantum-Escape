@@ -1,6 +1,7 @@
 import arcade
 import data.ui_style as UIStyle
 from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout
+from escape.levels.level1 import Level1
 
 class LevelSelectView(arcade.View):
     def __init__(self, menu_view):
@@ -8,9 +9,45 @@ class LevelSelectView(arcade.View):
         self.manager = UIManager()
         self.menu_view = menu_view
 
+        level1 = UIStyle.AdjustedFlatButton(text="Level 1: Name", width=640, style=UIStyle.button_style)
+        level2 = UIStyle.AdjustedFlatButton(text="Level 2: Name", width=640, style=UIStyle.button_style)
+        level3 = UIStyle.AdjustedFlatButton(text="Level 3: Name", width=640, style=UIStyle.button_style)
+        level4 = UIStyle.AdjustedFlatButton(text="Level 4: Name", width=640, style=UIStyle.button_style)
+        level5 = UIStyle.AdjustedFlatButton(text="Level 5: Name", width=640, style=UIStyle.button_style)
         return_ = UIStyle.AdjustedFlatButton(text="Return", width=320, style=UIStyle.button_style)
+        self.grid = UIGridLayout(column_count=1, row_count=5, horizontal_spacing=0, vertical_spacing=30)
+
+        self.grid.add(level1, column=0, row=0)
+        self.grid.add(level2, column=0, row=1)
+        self.grid.add(level3, column=0, row=2)
+        self.grid.add(level4, column=0, row=3)
+        self.grid.add(level5, column=0, row=4)
+
         self.anchor = self.manager.add(UIAnchorLayout())
-        self.anchor.add(anchor_x="center_x", anchor_y="center_y", child=return_)
+        self.anchor.add(anchor_x="center_x", anchor_y="center_y", child=self.grid)
+        self.anchor.add(anchor_x="center_x", anchor_y="bottom", align_y=40, child=return_)
+
+        @level1.event("on_click")
+        def on_click_level1_button(event):
+            level1_view = Level1(self)
+            self.window.show_view(level1_view)
+            level1_view.setup()
+
+        @level2.event("on_click")
+        def on_click_level2_button(event):
+            pass
+
+        @level3.event("on_click")
+        def on_click_level3_button(event):
+            pass
+
+        @level4.event("on_click")
+        def on_click_level4_button(event):
+            pass
+
+        @level5.event("on_click")
+        def on_click_level5_button(event):
+            pass
 
         @return_.event("on_click")
         def on_click_return_button(event):
