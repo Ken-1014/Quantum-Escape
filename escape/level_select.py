@@ -1,6 +1,6 @@
 import arcade
 import data.ui_style as UIStyle
-from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout
+from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout, UIImage
 from escape.levels.level1 import Level1
 
 class LevelSelectView(arcade.View):
@@ -16,6 +16,8 @@ class LevelSelectView(arcade.View):
         level5 = UIStyle.AdjustedFlatButton(text="Level 5: Name", width=640, style=UIStyle.button_style)
         return_ = UIStyle.AdjustedFlatButton(text="Return", width=320, style=UIStyle.button_style)
         self.grid = UIGridLayout(column_count=1, row_count=5, horizontal_spacing=0, vertical_spacing=30)
+        level_select_texture = arcade.load_texture("resources/images/level_select.png")
+        level_select_title = UIImage(texture=level_select_texture, width=918, height=93)
 
         self.grid.add(level1, column=0, row=0)
         self.grid.add(level2, column=0, row=1)
@@ -24,8 +26,9 @@ class LevelSelectView(arcade.View):
         self.grid.add(level5, column=0, row=4)
 
         self.anchor = self.manager.add(UIAnchorLayout())
-        self.anchor.add(anchor_x="center_x", anchor_y="center_y", child=self.grid)
-        self.anchor.add(anchor_x="center_x", anchor_y="bottom", align_y=40, child=return_)
+        self.anchor.add(anchor_x="center_x", anchor_y="center_y", align_y=-20, child=self.grid)
+        self.anchor.add(anchor_x="center_x", anchor_y="bottom", align_y=50, child=return_)
+        self.anchor.add(anchor_x="center_x", anchor_y="center_y", align_y=260, child=level_select_title)
 
         @level1.event("on_click")
         def on_click_level1_button(event):

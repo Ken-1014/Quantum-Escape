@@ -15,7 +15,7 @@ class MainMenu(arcade.View):
         exit = UIStyle.AdjustedFlatButton(text="Exit", width=320, style=UIStyle.button_style)
         self.grid = UIGridLayout(column_count=1, row_count=5, horizontal_spacing=0, vertical_spacing=30)
         title_texture = arcade.load_texture("resources/images/title.png")
-        title = UIImage(texture=title_texture, width=916, height=62)
+        title = UIImage(texture=title_texture, width=1007, height=68)
 
         self.grid.add(play, column=0, row=0)
         self.grid.add(controls, column=0, row=1)
