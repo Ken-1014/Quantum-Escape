@@ -20,6 +20,14 @@ class PlayerCharacter(arcade.Sprite):
             FACE_RIGHT: all_textures[3:6],
             FACE_UP:    all_textures[6:9]
         }
+
+        custom_points = [(-30, -48), (30, -48), (30, -10), (-30, -10)]
+        self.hit_box = arcade.hitbox.RotatableHitBox(
+            custom_points,
+            position=self.position,
+            angle=self.angle,
+            scale=(scale, scale),
+        )
         
         self.character_face_direction = FACE_DOWN
         self.current_frame = 0
