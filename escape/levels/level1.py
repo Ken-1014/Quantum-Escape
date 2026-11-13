@@ -76,12 +76,14 @@ class Level1(arcade.View):
         elif self.right_pressed and not self.left_pressed:
             self.player_sprite.change_x = self.player_speed
 
+    def on_fixed_update(self, delta_time):
+        self.update_player_speed()
+        self.physics_engine.update()
+    
     def on_update(self, delta_time):
             self.window.player.update(delta_time)
 
             if not self.level_won:
-                self.update_player_speed()
-                self.physics_engine.update()
                 self.scene.update_animation(delta_time)
 
             #if arcade.check_for_collision_with_list(self.player_sprite, self.win_list):

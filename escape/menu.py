@@ -34,7 +34,8 @@ class MainMenu(arcade.View):
 
         @controls.event("on_click")
         def on_click_controls_button(event):
-            pass
+            controls_view = Controls(self)
+            self.window.show_view(controls_view)
 
         @tutorial.event("on_click")
         def on_click_tutorial_button(event):
@@ -47,6 +48,48 @@ class MainMenu(arcade.View):
         @exit.event("on_click")
         def on_click_exit_button(event):
             arcade.exit()
+
+    def on_show_view(self):
+        self.manager.enable()
+
+    def on_hide_view(self):
+        self.manager.disable()
+
+    def on_draw(self):
+        self.clear()
+        self.window.player.draw(0, 0, 1280, 720)
+        self.manager.draw()
+        self.window.manager.draw()
+
+    def on_update(self, delta_time):
+        self.window.player.update(delta_time)
+
+class Controls(arcade.View):
+    def __init__(self, menu_view):
+        super().__init__()
+        self.manager = UIManager()
+        self.menu_view = menu_view
+
+        return_ = UIStyle.AdjustedFlatButton(text="Return", width=320, style=UIStyle.button_style)
+        self.grid = UIGridLayout(column_count=2, row_count=3, horizontal_spacing=30, vertical_spacing=40)
+
+        controls_info = ("WASD", "Move Character", "E", "Interact with Objects", "Spacebar", "Close Dialogue")
+        for i, line in enumerate(controls_info):
+            width = 160 if (i % 2 == 0) else 400
+            label = UIStyle.make_styled_label(1, line, width)
+            self.grid.add(label, column=i%2, row=i//2)
+
+        game_controls_texture = arcade.load_texture("resources/images/game_controls.png")
+        title = UIImage(texture=game_controls_texture, width=1007, height=68)
+
+        self.anchor = self.manager.add(UIAnchorLayout())
+        self.anchor.add(anchor_x="center_x", anchor_y="center_y", align_y=-30, child=self.grid)
+        self.anchor.add(anchor_x="center_x", anchor_y="center_y", align_y=240, child=title)
+        self.anchor.add(anchor_x="center_x", anchor_y="bottom", align_y=50, child=return_)
+
+        @return_.event("on_click")
+        def on_click_return_button(event):
+            self.window.show_view(self.menu_view)
 
     def on_show_view(self):
         self.manager.enable()
