@@ -10,12 +10,12 @@ class AdjustedFlatButton(UIFlatButton):
         self._label.center_x += 3
         self._label.center_y -= 1
 
-def make_styled_label(styletype, textstring, width):
+def make_styled_label(styletype, textstring, width, height, textsize, bottommargin):
     if styletype == 1:
-        lbl = UILabel(text=textstring, font_name=("Liberation Mono", "Arial"), font_size=20, text_color=arcade.color.WHITE, width=width, height=80, size_hint=(None, None), align="center")
+        lbl = UILabel(text=textstring, font_name=("Liberation Mono", "Arial"), font_size=textsize, text_color=arcade.color.WHITE, width=width, height=height, size_hint=(None, None), align="center")
         lbl._label.anchor_y = "center"
         lbl._label.y = lbl.center_y
-        lbl.with_padding(top=0, bottom=20)
+        lbl.with_padding(top=-10, bottom=bottommargin)
         lbl.with_background(color=arcade.types.Color(20, 30, 48, 220))
         lbl.with_border(width=4, color=arcade.color.STEEL_BLUE)
         return lbl

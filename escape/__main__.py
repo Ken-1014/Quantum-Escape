@@ -15,6 +15,11 @@ class EscapeGame(arcade.Window):
         self.manager = UIManager()
         self.manager.enable()
 
+        self.music = arcade.load_sound(":resources:music/1918.mp3", streaming=False)
+        self.music_player = self.music.play(volume=0.5, loop=True)
+        self.sfx_volume = 0.5
+        self.sfx_on = True
+
         music_on_texture = arcade.load_texture(":resources:/onscreen_controls/shaded_dark/music_on.png")
         music_off_texture = arcade.load_texture(":resources:/onscreen_controls/shaded_dark/music_off.png")
         self.music_button = UITextureToggle(on_texture=music_on_texture, off_texture=music_off_texture, width=48, height=48, value=True)
@@ -24,11 +29,14 @@ class EscapeGame(arcade.Window):
 
         @self.music_button.event("on_change")
         def on_toggle_music(event):
-            print(event.new_value)
+            if not event.new_value:
+                self.music_player.pause()
+            else:
+                self.music_player.play()
 
         @self.sfx_button.event("on_change")
         def on_toggle_sfx(event):
-            print(event.new_value)
+            self.sfx_on = not self.sfx_on
 
         self.anchor = self.manager.add(UIAnchorLayout())
         self.anchor.add(anchor_x="left", anchor_y="bottom", align_x=10, align_y=10, child=self.music_button)
