@@ -1,6 +1,7 @@
 import arcade
+from math import dist as getDist
 import data.ui_style as UIStyle
-from arcade.gui import UIManager, UIAnchorLayout
+from arcade.gui import UIManager, UIAnchorLayout, UIBoxLayout
 from data.player_sprite import PlayerCharacter
 
 class Level1(arcade.View):
@@ -18,7 +19,19 @@ class Level1(arcade.View):
         def on_click_quit_button(event):
             self.window.show_view(self.level_select_view)
 
+    def UIsetup(self):
+        self.inventory_frame = UIStyle.InventoryFrame()
+        #self.inventory_frame.change_state(None, "No Item")
+        inventory_box = UIBoxLayout(vertical=True, space_between=20)
+        inventory_box.add(self.inventory_frame)
+        self.popup_label = UIStyle.make_styled_label(1, "", 600, 160, 20, 0, -20)
+        self.popup_label.visible = False
+        #32 -20
+        self.anchor.add(anchor_x="left", anchor_y="top", align_x=40, align_y=-40, child=inventory_box)
+        self.anchor.add(anchor_x="center", anchor_y="bottom", align_y=40, child=self.popup_label)
+
     def setup(self):
+        self.UIsetup()
         self.camera_sprites = arcade.Camera2D()
         self.camera_gui = arcade.Camera2D()
         self.level_won = False
@@ -26,23 +39,25 @@ class Level1(arcade.View):
         self.right_pressed = False
         self.up_pressed = False
         self.down_pressed = False
+        self.interacting = False
         self.player_speed = 5
         self.camera_speed = 0.5
         self.camera_sprites.zoom = 0.8
+        self.interactable_sprites = []
 
         map_name = "resources/maps/level1.tmx"
         self.tile_map = arcade.load_tilemap(map_name, scaling=1.0)
         self.scene = arcade.Scene.from_tilemap(self.tile_map)
         self.wall_list = arcade.SpriteList(use_spatial_hash=True)
+        self.info_sprites = self.scene.get_sprite_list("Info")
         self.wall_list.extend(self.scene.get_sprite_list("Walls"))
-        self.wall_list.extend(self.scene["Info"])
-
+        self.wall_list.extend(self.info_sprites)
+        self.interactable_sprites.extend(self.info_sprites)
         self.player_sprite = PlayerCharacter(sheet_path="resources/images/char_spritesheet.png", sprite_width=96, sprite_height=96, scale=0.9, frame_duration=0.12)
         self.scene.add_sprite("Player", self.player_sprite)
         spawn_object = self.tile_map.object_lists.get("Spawn")
         start_x = spawn_object[0].shape[0]
         start_y = spawn_object[0].shape[1]
-
         self.player_sprite.center_x = start_x
         self.player_sprite.center_y = start_y
         
@@ -76,6 +91,24 @@ class Level1(arcade.View):
         elif self.right_pressed and not self.left_pressed:
             self.player_sprite.change_x = self.player_speed
 
+    def check_interactions(self):
+        if not self.interacting:
+            return
+        self.interacting = False
+
+        min_dist = 70
+        closest_sprite = None
+        for sprite in self.interactable_sprites:
+            if dist := arcade.get_distance_between_sprites(self.player_sprite, sprite) < min_dist:
+                min_dist = dist
+                closest_sprite = sprite
+
+        if closest_sprite in self.info_sprites:
+            self.popup_label.text = closest_sprite.properties.get("text", "text not found!")
+            self.popup_label._padding_bottom = closest_sprite.properties.get("pb", 0)
+            self.popup_label._padding_top = closest_sprite.properties.get("pt", 0)
+            self.popup_label.visible = True
+
     def on_fixed_update(self, delta_time):
         self.update_player_speed()
         self.physics_engine.update()
@@ -85,6 +118,7 @@ class Level1(arcade.View):
 
             if not self.level_won:
                 self.scene.update_animation(delta_time)
+                self.check_interactions()
 
             #if arcade.check_for_collision_with_list(self.player_sprite, self.win_list):
                 #self.level_won = True
@@ -112,6 +146,10 @@ class Level1(arcade.View):
             self.left_pressed = False
         elif key == arcade.key.D:
             self.right_pressed = False
+        elif key == arcade.key.E:
+            self.interacting = True
+        elif key == arcade.key.SPACE:
+            self.popup_label.visible = False
 
     def scroll_to_player(self):
         position = (self.player_sprite.center_x, self.player_sprite.center_y)
