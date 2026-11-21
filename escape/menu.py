@@ -166,9 +166,9 @@ class Options(arcade.View):
 
         clear_label = UIStyle.make_styled_label(1, "Clear all levels data:", 500, 60, 18, 12)
         clear_data = UIStyle.AdjustedFlatButton(text="Clear", width=320, style=UIStyle.button_style)
-        music_label = UIStyle.make_styled_label(1, "Music Volume: 100%", 500, 60, 18, 12)
+        music_label = UIStyle.make_styled_label(1, "Music Volume: 50%", 500, 60, 18, 12)
         music_slider = UISlider(value=0.5, min_value=0.0, max_value=1.0, width=340, height=30)
-        sfx_label = UIStyle.make_styled_label(1, "Sound Effects Volume: 100%", 500, 60, 18, 12)
+        sfx_label = UIStyle.make_styled_label(1, "Sound Effects Volume: 50%", 500, 60, 18, 12)
         sfx_slider = UISlider(value=0.5, min_value=0.0, max_value=1.0, width=340, height=30)
         
         self.grid.add(clear_label, column=0, row=0)
@@ -205,6 +205,7 @@ class Options(arcade.View):
         @music_slider.event("on_change")
         def on_music_volume_change(event):
             new_vol = event.new_value
+            self.window.music_volume = new_vol
             self.window.music_player.volume = new_vol
             music_label.text = f"Music Volume: {int(new_vol * 100)}%"
 

@@ -6,7 +6,13 @@ except ImportError:
     exit()
 
 import arcade
-from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout, UITextureToggle
+import json
+from pathlib import Path
+from arcade.gui import UIManager, UIAnchorLayout, UITextureToggle
+
+initial_data = {
+    "Completions": [False, False, False, False, False]
+}
 
 class EscapeGame(arcade.Window):
     def __init__(self):
@@ -15,10 +21,14 @@ class EscapeGame(arcade.Window):
         self.manager = UIManager()
         self.manager.enable()
 
-        self.music = arcade.load_sound(":resources:music/1918.mp3", streaming=False)
-        self.music_player = self.music.play(volume=0.5, loop=True)
+        self.menu_music = arcade.load_sound("resources/music/menu.mp3", streaming=False)
+        self.level1_music = arcade.load_sound("resources/music/level1.ogg", streaming=False)
+
+        self.music_player = self.menu_music.play(volume=0.5, loop=True)
         self.sfx_volume = 0.5
+        self.music_volume = 0.5
         self.sfx_on = True
+        self.music_on = True
 
         music_on_texture = arcade.load_texture(":resources:/onscreen_controls/shaded_dark/music_on.png")
         music_off_texture = arcade.load_texture(":resources:/onscreen_controls/shaded_dark/music_off.png")
@@ -29,7 +39,8 @@ class EscapeGame(arcade.Window):
 
         @self.music_button.event("on_change")
         def on_toggle_music(event):
-            if not event.new_value:
+            self.music_on = not self.music_on
+            if not self.music_on:
                 self.music_player.pause()
             else:
                 self.music_player.play()
@@ -49,7 +60,13 @@ class EscapeGame(arcade.Window):
         self.player.release()
         super().on_close()
 
-def main() -> None:
+def main():
+    file_path = Path("data/game_data.json")
+    if not file_path.exists():
+        file_path.parent.mkdir(parents=True, exist_ok=True)
+        with file_path.open("w", encoding="utf-8") as file:
+            json.dump(initial_data, file, indent=4)
+
     window = EscapeGame()
     main_menu = menu.MainMenu()
     window.show_view(main_menu)

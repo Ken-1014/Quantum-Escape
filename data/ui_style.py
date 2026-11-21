@@ -1,8 +1,35 @@
 import arcade
-from arcade.gui import UIFlatButton, UILabel, UIImage, UIBoxLayout
+from arcade.gui import UIFlatButton, UILabel, UIImage, UIBoxLayout, UITextArea
 
 arcade.load_font(":resources:/fonts/ttf/Kenney/Kenney_Future_Narrow.ttf")
 arcade.load_font(":resources:/fonts/ttf/Liberation/Liberation_Mono_Regular.ttf")
+
+button_style = {
+    "normal": UIFlatButton.UIStyle(
+        font_name=("Kenney Future", "Kenney Future Narrow", "Arial"),
+        font_size=20,
+        font_color=arcade.color.WHITE,
+        bg=arcade.color.DARK_BLUE_GRAY
+    ),
+    "hover": UIFlatButton.UIStyle(
+        font_name=("Kenney Future", "Kenney Future Narrow", "Arial"),
+        font_size=20,
+        font_color=arcade.color.YELLOW,
+        bg=arcade.color.BLUE_GRAY
+    ),
+    "press": UIFlatButton.UIStyle(
+        font_name=("Kenney Future", "Kenney Future Narrow", "Arial"),
+        font_size=20,
+        font_color=arcade.color.BLACK,
+        bg=arcade.color.LIGHT_GRAY
+    ),
+    "disabled": UIFlatButton.UIStyle(
+        font_name=("Kenney Future", "Kenney Future Narrow", "Arial"),
+        font_size=20,
+        font_color=arcade.color.GRAY,
+        bg=arcade.color.BLACK
+    )
+}
 
 class AdjustedFlatButton(UIFlatButton):
     def do_render(self, surface):
@@ -74,7 +101,64 @@ class InventoryFrame(UIBoxLayout):
         self.anim_widget.set_animation(anim_name)
         self.status_label.text = label_text
 
-def make_styled_label(styletype, textstring, width, height, textsize, bottommargin, topmargin=-10):
+class AnalyzerFrame(UIBoxLayout):
+    def __init__(self):
+        super().__init__()
+        self.background_color = arcade.color.DARK_SLATE_BLUE
+        self.label1 = UILabel(text="Magic Box State Analyzer", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label2 = UILabel(text="Left Probability: 0%   Right Probability: 0%", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label3 = UILabel(text="Determined State: Defined", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label1.with_padding(top=10)
+        self.label2.with_padding(top=10)
+        self.label3.with_padding(top=10)
+        self.add(self.label1)
+        self.add(self.label2)
+        self.add(self.label3)
+        self.with_padding(all=12)
+        self.with_background(color=(44, 62, 80, 200))
+        self.with_border(width=2, color=arcade.color.STEEL_BLUE)
+
+class WinFrame(UIBoxLayout):
+    def __init__(self):
+        super().__init__()
+        self.background_color = arcade.color.DARK_SLATE_BLUE
+        self.label1 = UILabel(text="Level 1: The Impossible Box", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label2 = UILabel(text="COMPLETED!", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.button1 = AdjustedFlatButton(text="Next Level", width=300, style=button_style)
+        self.button2 = AdjustedFlatButton(text="Go to Level Select", width=300, style=button_style)
+        self.label1.with_padding(top=10)
+        self.label2.with_padding(top=10)
+        self.button1.with_padding(top=10)
+        self.button2.with_padding(top=10)
+        self.add(self.label1)
+        self.add(self.label2)
+        self.add(self.button1)
+        self.add(self.button2)
+        self.with_padding(all=12)
+        self.with_background(color=(44, 62, 80, 200))
+        self.with_border(width=2, color=arcade.color.STEEL_BLUE)
+
+class PopUpTextArea(UITextArea):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.layout.content_valign = "center"
+        self._apply_styles()
+
+    def _apply_styles(self):
+        if self.text:
+            self.doc.set_style(0, len(self.text), {"align": "center", "font_size": self.font_size})
+
+    def set_font_size(self, size):
+        self.font_size = size
+        self._apply_styles()
+        self.trigger_render()
+
+    def do_render(self, surface):
+        self.layout.content_valign = "center"
+        self._apply_styles()
+        super().do_render(surface)
+
+def make_styled_label(styletype, textstring, width, height, textsize, bottommargin=0, topmargin=-10):
     if styletype == 1:
         lbl = UILabel(text=textstring, font_name=("Liberation Mono", "Arial"), font_size=textsize, text_color=arcade.color.WHITE, width=width, height=height, size_hint=(None, None), align="center", multiline=True)
         lbl._label.anchor_y = "center"
@@ -83,31 +167,25 @@ def make_styled_label(styletype, textstring, width, height, textsize, bottommarg
         lbl.with_background(color=arcade.types.Color(20, 30, 48, 220))
         lbl.with_border(width=4, color=arcade.color.STEEL_BLUE)
         return lbl
+    elif styletype == 2:
+        lbl = PopUpTextArea(text=textstring, font_name=("Liberation Mono", "Arial"), font_size=textsize, text_color=arcade.color.WHITE, width=width, height=height)
+        lbl.with_background(color=arcade.types.Color(20, 30, 48, 220))
+        lbl.with_border(width=4, color=arcade.color.STEEL_BLUE)
+        return lbl
     return None
-    
-button_style = {
-    "normal": UIFlatButton.UIStyle(
-        font_name=("Kenney Future", "Kenney Future Narrow", "Arial"),
-        font_size=20,
-        font_color=arcade.color.WHITE,
-        bg=arcade.color.DARK_BLUE_GRAY
-    ),
-    "hover": UIFlatButton.UIStyle(
-        font_name=("Kenney Future", "Kenney Future Narrow", "Arial"),
-        font_size=20,
-        font_color=arcade.color.YELLOW,
-        bg=arcade.color.BLUE_GRAY
-    ),
-    "press": UIFlatButton.UIStyle(
-        font_name=("Kenney Future", "Kenney Future Narrow", "Arial"),
-        font_size=20,
-        font_color=arcade.color.BLACK,
-        bg=arcade.color.LIGHT_GRAY
-    ),
-    "disabled": UIFlatButton.UIStyle(
-        font_name=("Kenney Future", "Kenney Future Narrow", "Arial"),
-        font_size=20,
-        font_color=arcade.color.GRAY,
-        bg=arcade.color.BLACK
+
+def make_textobj_label(x, y, obj, scaling):
+    text_ui = arcade.Text(
+        text=obj.text,
+        x=x,
+        y=y - ((obj.size.height * scaling) / 2),
+        color=obj.color or arcade.color.WHITE,
+        font_size=(obj.font_size or 16) * 0.75 * scaling,
+        font_name=obj.font_family or "arial",
+        width=int(obj.size.width * scaling),
+        anchor_x="left",
+        anchor_y="center",
+        multiline=True,
+        align=obj.horizontal_align
     )
-}
+    return text_ui

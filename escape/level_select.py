@@ -1,3 +1,4 @@
+import json
 import arcade
 import data.ui_style as UIStyle
 from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout, UIImage
@@ -9,46 +10,46 @@ class LevelSelectView(arcade.View):
         self.manager = UIManager()
         self.menu_view = menu_view
 
-        level1 = UIStyle.AdjustedFlatButton(text="Level 1: Name", width=640, style=UIStyle.button_style)
-        level2 = UIStyle.AdjustedFlatButton(text="Level 2: Name", width=640, style=UIStyle.button_style)
-        level3 = UIStyle.AdjustedFlatButton(text="Level 3: Name", width=640, style=UIStyle.button_style)
-        level4 = UIStyle.AdjustedFlatButton(text="Level 4: Name", width=640, style=UIStyle.button_style)
-        level5 = UIStyle.AdjustedFlatButton(text="Level 5: Name", width=640, style=UIStyle.button_style)
+        self.level1 = UIStyle.AdjustedFlatButton(text="Level 1: The Impossible Box", width=640, style=UIStyle.button_style)
+        self.level2 = UIStyle.AdjustedFlatButton(text="Level 2: Taking a Look Inside", width=640, style=UIStyle.button_style)
+        self.level3 = UIStyle.AdjustedFlatButton(text="Level 3: Name", width=640, style=UIStyle.button_style)
+        self.level4 = UIStyle.AdjustedFlatButton(text="Level 4: Name", width=640, style=UIStyle.button_style)
+        self.level5 = UIStyle.AdjustedFlatButton(text="Level 5: Name", width=640, style=UIStyle.button_style)
         return_ = UIStyle.AdjustedFlatButton(text="Return", width=320, style=UIStyle.button_style)
         self.grid = UIGridLayout(column_count=1, row_count=5, horizontal_spacing=0, vertical_spacing=30)
         level_select_texture = arcade.load_texture("resources/images/level_select.png")
         level_select_title = UIImage(texture=level_select_texture, width=918, height=93)
 
-        self.grid.add(level1, column=0, row=0)
-        self.grid.add(level2, column=0, row=1)
-        self.grid.add(level3, column=0, row=2)
-        self.grid.add(level4, column=0, row=3)
-        self.grid.add(level5, column=0, row=4)
+        self.grid.add(self.level1, column=0, row=0)
+        self.grid.add(self.level2, column=0, row=1)
+        self.grid.add(self.level3, column=0, row=2)
+        self.grid.add(self.level4, column=0, row=3)
+        self.grid.add(self.level5, column=0, row=4)
 
         self.anchor = self.manager.add(UIAnchorLayout())
         self.anchor.add(anchor_x="center_x", anchor_y="center_y", align_y=-20, child=self.grid)
         self.anchor.add(anchor_x="center_x", anchor_y="bottom", align_y=50, child=return_)
         self.anchor.add(anchor_x="center_x", anchor_y="center_y", align_y=260, child=level_select_title)
 
-        @level1.event("on_click")
+        @self.level1.event("on_click")
         def on_click_level1_button(event):
             level1_view = Level1(self)
             self.window.show_view(level1_view)
             level1_view.setup()
 
-        @level2.event("on_click")
+        @self.level2.event("on_click")
         def on_click_level2_button(event):
             pass
 
-        @level3.event("on_click")
+        @self.level3.event("on_click")
         def on_click_level3_button(event):
             pass
 
-        @level4.event("on_click")
+        @self.level4.event("on_click")
         def on_click_level4_button(event):
             pass
 
-        @level5.event("on_click")
+        @self.level5.event("on_click")
         def on_click_level5_button(event):
             pass
 
@@ -60,6 +61,13 @@ class LevelSelectView(arcade.View):
         self.manager.disable()
 
     def on_show_view(self):
+        with open("data/game_data.json", "r", encoding="utf-8") as file:
+            completion_data = json.load(file)["Completions"]
+            self.level2.disabled = not completion_data[0]
+            self.level3.disabled = not completion_data[1]
+            self.level4.disabled = not completion_data[2]
+            self.level5.disabled = not completion_data[3]
+
         self.manager.enable()
 
     def on_draw(self):
