@@ -1,9 +1,9 @@
-import json
 import arcade
 import pytiled_parser
 import data.ui_style as UIStyle
 from arcade.gui import UIManager, UIAnchorLayout, UIBoxLayout
 from data.player_sprite import PlayerCharacter
+from escape.levels.level2 import Level2
 
 class Level1(arcade.View):
     def __init__(self, level_select_view):
@@ -57,6 +57,7 @@ class Level1(arcade.View):
         self.interactable_sprites = []
         self.text_objects = []
         self.box_state = None
+        self.going_next_level = False
 
         map_name = "resources/maps/level1.tmx"
         self.tile_map = arcade.load_tilemap(map_name, scaling=1.0)
@@ -117,10 +118,11 @@ class Level1(arcade.View):
 
     def on_hide_view(self):
         self.manager.disable()
-        arcade.stop_sound(self.window.music_player)
-        self.window.music_player = self.window.menu_music.play(volume=self.window.music_volume, loop=True)
-        if not self.window.music_on:
-            self.window.music_player.pause()
+        if not self.going_next_level:
+            arcade.stop_sound(self.window.music_player)
+            self.window.music_player = self.window.menu_music.play(volume=self.window.music_volume, loop=True)
+            if not self.window.music_on:
+                self.window.music_player.pause()
 
     def on_show_view(self):
         self.manager.enable()
@@ -165,11 +167,13 @@ class Level1(arcade.View):
             if self.popup_label.visible:
                 self.popup_label.visible = False
                 return
+            self.window.sound_manager.play("popup", self.window.sfx_volume)
             self.popup_label.text = closest_sprite.properties.get("text", "text not found!")
             self.popup_label.set_font_size(closest_sprite.properties.get("size", 20))
             self.popup_label.visible = True
 
         elif closest_sprite in self.box_sprites:
+            self.window.sound_manager.play("pick_up", self.window.sfx_volume)
             self.interactable_sprites.remove(closest_sprite)
             closest_sprite.remove_from_sprite_lists()
             self.box_state = closest_sprite.properties.get("initial")
@@ -179,6 +183,8 @@ class Level1(arcade.View):
             if self.analyzer_frame.visible:
                 self.analyzer_frame.visible = False
                 return
+
+            self.window.sound_manager.play("analyze", self.window.sfx_volume)
             left_probabilities = ("100%", "0%", "50%")
             right_probabilities = ("0%", "100%", "50%")
             states = ("Defined", "Defined", "Superposition")
@@ -193,6 +199,7 @@ class Level1(arcade.View):
 
         elif closest_sprite in self.assessor_sprites:
             if self.box_state == closest_sprite.properties.get("accept"):
+                self.window.sound_manager.play("success", self.window.sfx_volume)
                 if closest_sprite.properties.get("delete"):
                     self.inventory_frame.change_state(None, "No Item")
                     self.box_state = None
@@ -211,6 +218,7 @@ class Level1(arcade.View):
             if self.box_state == None:
                 return
 
+            self.window.sound_manager.play("shake", self.window.sfx_volume)
             new_state = 0 if self.box_state == 2 else 2
             self.box_state = None
             self.inventory_frame.change_state(None, "No Item")
@@ -260,23 +268,21 @@ class Level1(arcade.View):
 
     def complete_level(self):
         self.level_won = True
+        self.window.sound_manager.play("level_complete", self.window.sfx_volume)
+        completions_data = self.window.data_manager.get("Completions")
+        completions_data[0] = True
+        self.window.data_manager.set("Completions", completions_data)
         self.player_sprite.change_x = 0
         self.player_sprite.change_y = 0
-        win_frame = UIStyle.WinFrame()
+        win_frame = UIStyle.WinFrame("Level 1: The Impossible Box")
         self.anchor.add(anchor_x="center", anchor_y="center", child=win_frame)
-
-        with open("data/game_data.json", "r", encoding="utf-8") as file:
-            data = json.load(file)
-        data["Completions"][0] = True
-        with open("data/game_data.json", "w", encoding="utf-8") as file:
-            json.dump(data, file, indent=4)
 
         @win_frame.button1.event("on_click")
         def on_click_next_level_button(event):
-            pass
-            #level2_view = Level2(self.level_select_view)
-            #self.window.show_view(level2_view)
-            #level2_view.setup()
+            self.going_next_level = True
+            level2_view = Level2(self.level_select_view)
+            self.window.show_view(level2_view)
+            level2_view.setup()
         
         @win_frame.button2.event("on_click")
         def on_click_go_back_button(event):

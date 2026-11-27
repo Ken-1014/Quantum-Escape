@@ -29,21 +29,25 @@ class MainMenu(arcade.View):
 
         @play.event("on_click")
         def on_click_play_button(event):
+            self.window.sound_manager.play("select", self.window.sfx_volume)
             menu_view = LevelSelectView(self)
             self.window.show_view(menu_view)
 
         @controls.event("on_click")
         def on_click_controls_button(event):
+            self.window.sound_manager.play("select", self.window.sfx_volume)
             controls_view = Controls(self)
             self.window.show_view(controls_view)
 
         @tutorial.event("on_click")
         def on_click_tutorial_button(event):
+            self.window.sound_manager.play("select", self.window.sfx_volume)
             tutorial_view = Tutorial(self)
             self.window.show_view(tutorial_view)
 
         @options.event("on_click")
         def on_click_tutorial_button(event):
+            self.window.sound_manager.play("select", self.window.sfx_volume)
             options_view = Options(self)
             self.window.show_view(options_view)
 
@@ -91,6 +95,7 @@ class Controls(arcade.View):
 
         @return_.event("on_click")
         def on_click_return_button(event):
+            self.window.sound_manager.play("cancel", self.window.sfx_volume)
             self.window.show_view(self.menu_view)
 
     def on_show_view(self):
@@ -138,6 +143,7 @@ class Tutorial(arcade.View):
 
         @return_.event("on_click")
         def on_click_return_button(event):
+            self.window.sound_manager.play("cancel", self.window.sfx_volume)
             self.window.show_view(self.menu_view)
 
     def on_show_view(self):
@@ -166,10 +172,10 @@ class Options(arcade.View):
 
         clear_label = UIStyle.make_styled_label(1, "Clear all levels data:", 500, 60, 18, 12)
         clear_data = UIStyle.AdjustedFlatButton(text="Clear", width=320, style=UIStyle.button_style)
-        music_label = UIStyle.make_styled_label(1, "Music Volume: 50%", 500, 60, 18, 12)
-        music_slider = UISlider(value=0.5, min_value=0.0, max_value=1.0, width=340, height=30)
-        sfx_label = UIStyle.make_styled_label(1, "Sound Effects Volume: 50%", 500, 60, 18, 12)
-        sfx_slider = UISlider(value=0.5, min_value=0.0, max_value=1.0, width=340, height=30)
+        music_label = UIStyle.make_styled_label(1, f"Music Volume: {int(self.window.music_volume * 100)}%", 500, 60, 18, 12)
+        music_slider = UISlider(value=self.window.music_volume, min_value=0.0, max_value=1.0, width=340, height=30)
+        sfx_label = UIStyle.make_styled_label(1, f"Sound Effects Volume: {int(self.window.sfx_volume * 100)}%", 500, 60, 18, 12)
+        sfx_slider = UISlider(value=self.window.sfx_volume, min_value=0.0, max_value=1.0, width=340, height=30)
         
         self.grid.add(clear_label, column=0, row=0)
         self.grid.add(clear_data, column=1, row=0)
@@ -188,6 +194,9 @@ class Options(arcade.View):
 
         @return_.event("on_click")
         def on_click_return_button(event):
+            self.window.sound_manager.play("cancel", self.window.sfx_volume)
+            self.window.data_manager.set("sfx_volume", self.window.sfx_volume)
+            self.window.data_manager.set("music_volume", self.window.music_volume)
             self.window.show_view(self.menu_view)
 
         self.clicked_clear = False
@@ -197,8 +206,11 @@ class Options(arcade.View):
             if self.clicked_clear:
                 if not self.cleared:
                     self.cleared = True
+                    self.window.sound_manager.play("select", self.window.sfx_volume)
+                    self.window.data_manager.reset_level()
                     clear_data.text = "Done."
             else:
+                self.window.sound_manager.play("select", self.window.sfx_volume)
                 self.clicked_clear = True
                 clear_data.text = "Confirm?"
 
@@ -213,7 +225,7 @@ class Options(arcade.View):
         def on_sfx_volume_change(event):
             new_vol = event.new_value
             self.window.sfx_volume = new_vol
-            sfx_label.text = f"Music Volume: {int(new_vol * 100)}%"
+            sfx_label.text = f"Sound Effects Volume: {int(new_vol * 100)}%"
 
     def on_show_view(self):
         self.manager.enable()

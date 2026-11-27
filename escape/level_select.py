@@ -1,8 +1,8 @@
-import json
 import arcade
 import data.ui_style as UIStyle
 from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout, UIImage
 from escape.levels.level1 import Level1
+from escape.levels.level2 import Level2
 
 class LevelSelectView(arcade.View):
     def __init__(self, menu_view):
@@ -33,13 +33,17 @@ class LevelSelectView(arcade.View):
 
         @self.level1.event("on_click")
         def on_click_level1_button(event):
+            self.window.sound_manager.play("select", self.window.sfx_volume)
             level1_view = Level1(self)
             self.window.show_view(level1_view)
             level1_view.setup()
 
         @self.level2.event("on_click")
         def on_click_level2_button(event):
-            pass
+            self.window.sound_manager.play("select", self.window.sfx_volume)
+            level2_view = Level2(self)
+            self.window.show_view(level2_view)
+            level2_view.setup()
 
         @self.level3.event("on_click")
         def on_click_level3_button(event):
@@ -55,18 +59,18 @@ class LevelSelectView(arcade.View):
 
         @return_.event("on_click")
         def on_click_return_button(event):
+            self.window.sound_manager.play("cancel", self.window.sfx_volume)
             self.window.show_view(self.menu_view)
 
     def on_hide_view(self):
         self.manager.disable()
 
     def on_show_view(self):
-        with open("data/game_data.json", "r", encoding="utf-8") as file:
-            completion_data = json.load(file)["Completions"]
-            self.level2.disabled = not completion_data[0]
-            self.level3.disabled = not completion_data[1]
-            self.level4.disabled = not completion_data[2]
-            self.level5.disabled = not completion_data[3]
+        completion_data = self.window.data_manager.get("Completions")
+        self.level2.disabled = not completion_data[0]
+        self.level3.disabled = not completion_data[1]
+        self.level4.disabled = not completion_data[2]
+        self.level5.disabled = not completion_data[3]
 
         self.manager.enable()
 

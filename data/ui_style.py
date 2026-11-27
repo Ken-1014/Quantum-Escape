@@ -118,11 +118,25 @@ class AnalyzerFrame(UIBoxLayout):
         self.with_background(color=(44, 62, 80, 200))
         self.with_border(width=2, color=arcade.color.STEEL_BLUE)
 
-class WinFrame(UIBoxLayout):
+class MeasureFrame(UIBoxLayout):
     def __init__(self):
         super().__init__()
         self.background_color = arcade.color.DARK_SLATE_BLUE
-        self.label1 = UILabel(text="Level 1: The Impossible Box", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label1 = UILabel(text="Measured Output:", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label2 = UILabel(text="Ball is found to be on the left side!", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label1.with_padding(top=10)
+        self.label2.with_padding(top=10)
+        self.add(self.label1)
+        self.add(self.label2)
+        self.with_padding(all=12)
+        self.with_background(color=(44, 62, 80, 200))
+        self.with_border(width=2, color=arcade.color.STEEL_BLUE)
+
+class WinFrame(UIBoxLayout):
+    def __init__(self, level_name):
+        super().__init__()
+        self.background_color = arcade.color.DARK_SLATE_BLUE
+        self.label1 = UILabel(text=level_name, font_name=("Liberation Mono", "Arial"), font_size=20)
         self.label2 = UILabel(text="COMPLETED!", font_name=("Liberation Mono", "Arial"), font_size=20)
         self.button1 = AdjustedFlatButton(text="Next Level", width=300, style=button_style)
         self.button2 = AdjustedFlatButton(text="Go to Level Select", width=300, style=button_style)

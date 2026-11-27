@@ -6,28 +6,30 @@ except ImportError:
     exit()
 
 import arcade
-import json
+from data.sound_manager import SoundManager
+from data.data_manager import DataManager
 from pathlib import Path
 from arcade.gui import UIManager, UIAnchorLayout, UITextureToggle
-
-initial_data = {
-    "Completions": [False, False, False, False, False]
-}
 
 class EscapeGame(arcade.Window):
     def __init__(self):
         super().__init__(1280, 720, "Quantum Escape")
         self.player = ArcadeVideoPlayer("resources/videos/space_bg.mp4")
+        self.sound_manager = SoundManager()
+        self.data_manager = DataManager()
         self.manager = UIManager()
         self.manager.enable()
 
         self.menu_music = arcade.load_sound("resources/music/menu.mp3", streaming=False)
         self.level1_music = arcade.load_sound("resources/music/level1.ogg", streaming=False)
+        self.level2_music = arcade.load_sound("resources/music/level2.ogg", streaming=False)
+        self.level3_music = arcade.load_sound("resources/music/level3.ogg", streaming=False)
+        self.level4_music = arcade.load_sound("resources/music/level4.ogg", streaming=False)
+        self.level5_music = arcade.load_sound("resources/music/level5.ogg", streaming=False)
 
-        self.music_player = self.menu_music.play(volume=0.5, loop=True)
-        self.sfx_volume = 0.5
-        self.music_volume = 0.5
-        self.sfx_on = True
+        self.sfx_volume = self.data_manager.get("sfx_volume")
+        self.music_volume = self.data_manager.get("music_volume")
+        self.music_player = self.menu_music.play(volume=self.music_volume, loop=True)
         self.music_on = True
 
         music_on_texture = arcade.load_texture(":resources:/onscreen_controls/shaded_dark/music_on.png")
@@ -47,7 +49,7 @@ class EscapeGame(arcade.Window):
 
         @self.sfx_button.event("on_change")
         def on_toggle_sfx(event):
-            self.sfx_on = not self.sfx_on
+            self.sound_manager.sfx_on = not self.sound_manager.sfx_on
 
         self.anchor = self.manager.add(UIAnchorLayout())
         self.anchor.add(anchor_x="left", anchor_y="bottom", align_x=10, align_y=10, child=self.music_button)
@@ -61,12 +63,6 @@ class EscapeGame(arcade.Window):
         super().on_close()
 
 def main():
-    file_path = Path("data/game_data.json")
-    if not file_path.exists():
-        file_path.parent.mkdir(parents=True, exist_ok=True)
-        with file_path.open("w", encoding="utf-8") as file:
-            json.dump(initial_data, file, indent=4)
-
     window = EscapeGame()
     main_menu = menu.MainMenu()
     window.show_view(main_menu)
