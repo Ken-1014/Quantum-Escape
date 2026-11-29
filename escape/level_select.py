@@ -3,6 +3,7 @@ import data.ui_style as UIStyle
 from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout, UIImage
 from escape.levels.level1 import Level1
 from escape.levels.level2 import Level2
+from escape.levels.level3 import Level3
 
 class LevelSelectView(arcade.View):
     def __init__(self, menu_view):
@@ -12,8 +13,8 @@ class LevelSelectView(arcade.View):
 
         self.level1 = UIStyle.AdjustedFlatButton(text="Level 1: The Impossible Box", width=640, style=UIStyle.button_style)
         self.level2 = UIStyle.AdjustedFlatButton(text="Level 2: Taking a Look Inside", width=640, style=UIStyle.button_style)
-        self.level3 = UIStyle.AdjustedFlatButton(text="Level 3: Name", width=640, style=UIStyle.button_style)
-        self.level4 = UIStyle.AdjustedFlatButton(text="Level 4: Name", width=640, style=UIStyle.button_style)
+        self.level3 = UIStyle.AdjustedFlatButton(text="Level 3: Separated, Yet Connected", width=640, style=UIStyle.button_style)
+        self.level4 = UIStyle.AdjustedFlatButton(text="Level 4: The Uncopyable Key", width=640, style=UIStyle.button_style)
         self.level5 = UIStyle.AdjustedFlatButton(text="Level 5: Name", width=640, style=UIStyle.button_style)
         return_ = UIStyle.AdjustedFlatButton(text="Return", width=320, style=UIStyle.button_style)
         self.grid = UIGridLayout(column_count=1, row_count=5, horizontal_spacing=0, vertical_spacing=30)
@@ -47,7 +48,10 @@ class LevelSelectView(arcade.View):
 
         @self.level3.event("on_click")
         def on_click_level3_button(event):
-            pass
+            self.window.sound_manager.play("select", self.window.sfx_volume)
+            level3_view = Level3(self)
+            self.window.show_view(level3_view)
+            level3_view.setup()
 
         @self.level4.event("on_click")
         def on_click_level4_button(event):

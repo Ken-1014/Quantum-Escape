@@ -4,6 +4,7 @@ import data.ui_style as UIStyle
 from arcade.gui import UIManager, UIAnchorLayout, UIBoxLayout
 from data.player_sprite import PlayerCharacter
 from random import randint
+from escape.levels.level3 import Level3
 
 class Level2(arcade.View):
     def __init__(self, level_select_view):
@@ -445,10 +446,9 @@ class Level2(arcade.View):
         @win_frame.button1.event("on_click")
         def on_click_next_level_button(event):
             self.going_next_level = True
-            pass
-            #level3_view = Level3(self.level_select_view)
-            #self.window.show_view(level3_view)
-            #level3_view.setup()
+            level3_view = Level3(self.level_select_view)
+            self.window.show_view(level3_view)
+            level3_view.setup()
         
         @win_frame.button2.event("on_click")
         def on_click_go_back_button(event):

@@ -118,6 +118,43 @@ class AnalyzerFrame(UIBoxLayout):
         self.with_background(color=(44, 62, 80, 200))
         self.with_border(width=2, color=arcade.color.STEEL_BLUE)
 
+class DoubleAnalyzerFrame(UIBoxLayout):
+    def __init__(self):
+        super().__init__()
+        self.background_color = arcade.color.DARK_SLATE_BLUE
+        self.label1 = UILabel(text="Magic Box State Analyzer (Alice and Bob)", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label2 = UILabel(text="", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label3 = UILabel(text="", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label1.with_padding(top=10)
+        self.label2.with_padding(top=10)
+        self.label3.with_padding(top=10)
+        self.add(self.label1)
+        self.add(self.label2)
+        self.add(self.label3)
+        self.with_padding(all=12)
+        self.with_background(color=(44, 62, 80, 200))
+        self.with_border(width=2, color=arcade.color.STEEL_BLUE)
+
+class EntangledAnalyzerFrame(UIBoxLayout):
+    def __init__(self):
+        super().__init__()
+        self.background_color = arcade.color.DARK_SLATE_BLUE
+        self.label1 = UILabel(text="Magic Box State Analyzer (Alice and Bob)", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label2 = UILabel(text="Alice | P(Left): ? P(Right): ? P(White): ? P(Black): ?", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label3 = UILabel(text="Bob | P(Left): ? P(Right): ? P(White): ? P(Black): ?", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label4 = UILabel(text="Determined State: Entangled", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label1.with_padding(top=10)
+        self.label2.with_padding(top=10)
+        self.label3.with_padding(top=10)
+        self.label4.with_padding(top=10)
+        self.add(self.label1)
+        self.add(self.label2)
+        self.add(self.label3)
+        self.add(self.label4)
+        self.with_padding(all=12)
+        self.with_background(color=(44, 62, 80, 200))
+        self.with_border(width=2, color=arcade.color.STEEL_BLUE)
+
 class MeasureFrame(UIBoxLayout):
     def __init__(self):
         super().__init__()
