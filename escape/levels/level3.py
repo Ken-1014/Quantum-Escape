@@ -207,7 +207,7 @@ class Level3(arcade.View):
                 black_probabilities = ("50%", "50%", "0%", "100%")
 
                 self.analyzer_frame.label2.text = f"Alice | P(Left): {left_probabilities[self.alicebox_state]:<4} P(Right): {right_probabilities[self.alicebox_state]:<4} P(White): {white_probabilities[self.alicebox_state]:<4} P(Black): {black_probabilities[self.alicebox_state]}"
-                self.analyzer_frame.label3.text = f"Bob | P(Left): {left_probabilities[self.bobbox_state]:<4} P(Right): {right_probabilities[self.bobbox_state]:<4} P(White): {white_probabilities[self.bobbox_state]:<4} P(Black): {black_probabilities[self.bobbox_state]}"
+                self.analyzer_frame.label3.text = f"Bob   | P(Left): {left_probabilities[self.bobbox_state]:<4} P(Right): {right_probabilities[self.bobbox_state]:<4} P(White): {white_probabilities[self.bobbox_state]:<4} P(Black): {black_probabilities[self.bobbox_state]}"
                 self.analyzer_frame.visible = True
 
         elif closest_sprite in self.generator_sprites:

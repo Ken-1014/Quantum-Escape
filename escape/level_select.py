@@ -4,6 +4,7 @@ from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout, UIImage
 from escape.levels.level1 import Level1
 from escape.levels.level2 import Level2
 from escape.levels.level3 import Level3
+from escape.levels.level4 import Level4
 
 class LevelSelectView(arcade.View):
     def __init__(self, menu_view):
@@ -55,7 +56,10 @@ class LevelSelectView(arcade.View):
 
         @self.level4.event("on_click")
         def on_click_level4_button(event):
-            pass
+            self.window.sound_manager.play("select", self.window.sfx_volume)
+            level4_view = Level4(self)
+            self.window.show_view(level4_view)
+            level4_view.setup()
 
         @self.level5.event("on_click")
         def on_click_level5_button(event):

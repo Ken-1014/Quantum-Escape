@@ -916,7 +916,7 @@
   <object id="139" name="Info1" gid="1" x="1600" y="832" width="64" height="64">
    <properties>
     <property name="size" type="int" value="17"/>
-    <property name="text" value="First, use the analyzer to see the 2 boxes' initial state. Then, interact with the entanglement generator machine. Finally, check the analyzer again to see the new states."/>
+    <property name="text" value="First, use the analyzer to see the initial states. Then, interact with the entanglement generator machine. Finally, check the analyzer again to see the new states."/>
    </properties>
   </object>
   <object id="140" name="Info2" gid="31" x="1664" y="1344" width="64" height="64">
@@ -928,19 +928,19 @@
   <object id="147" name="Info3" gid="1" x="4480" y="1280" width="64" height="64">
    <properties>
     <property name="size" type="int" value="20"/>
-    <property name="text" value="Notice how the probabilities are unknown when the boxes are in entangled state? Then, what happens when we try to measure them?"/>
+    <property name="text" value="Notice how all probabilities are 50% when the boxes are in entangled state? Then, what happens when we try to measure them?"/>
    </properties>
   </object>
   <object id="154" name="Info4" gid="31" x="5056" y="960" width="64" height="64">
    <properties>
     <property name="size" type="int" value="20"/>
-    <property name="text" value="Before leaving this room, check the probabilities of both boxes after a measurement. What do you obeserve? "/>
+    <property name="text" value="Before leaving this room, repeat the experiment multiple times and record the results. What do you observe? Any patterns? "/>
    </properties>
   </object>
   <object id="160" name="Info5" gid="31" x="5888" y="1024" width="64" height="64">
    <properties>
     <property name="size" type="int" value="20"/>
-    <property name="text" value="Answer this question correctly to pass! True or false, two boxes in entangled state have perfectly correlated results after the same measurement."/>
+    <property name="text" value="Answer this question correctly to pass! True or false, two boxes in entangled state have perfectly matching outcomes after the same measurement."/>
    </properties>
   </object>
   <object id="168" name="Info6" gid="1" x="1536" y="3520" width="64" height="64">
@@ -988,7 +988,7 @@
   <object id="209" name="Info13" gid="31" x="5248" y="5696" width="64" height="64">
    <properties>
     <property name="size" type="int" value="20"/>
-    <property name="text" value="If you are Bob and has measured your ball on the Left. Can you conclude that Alice must have sent you the encoded message 0? "/>
+    <property name="text" value="If you are Bob and has measured your ball on the Left. Can you conclude that Alice must have tried to send you the encoded message 0? "/>
    </properties>
   </object>
   <object id="217" name="Info14" gid="31" x="1024" y="6080" width="64" height="64">

@@ -1864,8 +1864,8 @@
   </object>
   <object id="105" name="Info8" gid="1" x="3968" y="3392" width="64" height="64">
    <properties>
-    <property name="size" type="int" value="16"/>
-    <property name="text" value="Different measurement types can give different results. Also, the state of the box is relative to the measurement type. Even a superposition state can behave like a &quot;defined state&quot; and vice versa depending on the measurement."/>
+    <property name="size" type="int" value="15"/>
+    <property name="text" value="Different measurement types can give different results. The state of the box is relative to the measurement type. Even a superposition state can behave like a &quot;defined state&quot; and vice versa depending on the measurement type."/>
    </properties>
   </object>
   <object id="108" name="Info9" gid="1" x="4032" y="3008" width="64" height="64">

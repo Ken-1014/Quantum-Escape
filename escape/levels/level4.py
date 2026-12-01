@@ -3,6 +3,7 @@ import pytiled_parser
 import data.ui_style as UIStyle
 from arcade.gui import UIManager, UIAnchorLayout, UIBoxLayout
 from data.player_sprite import PlayerCharacter
+from random import randint
 #from escape.levels.level5 import Level5
 
 class Level4(arcade.View):
@@ -26,20 +27,10 @@ class Level4(arcade.View):
             self.window.show_view(self.level_select_view)
 
     def UIsetup(self):
-        self.inventory_frame = UIStyle.InventoryFrame()
-        inventory_box = UIBoxLayout(vertical=True, space_between=20)
-        inventory_box.add(self.inventory_frame)
         self.popup_label = UIStyle.make_styled_label(2, "", 600, 160, 20)
         self.popup_label.visible = False
-        self.assessor_label = UIStyle.make_styled_label(1, "", 650, 80, 16, 0, -20)
-        self.assessor_label.visible = False
-        self.analyzer_frame = UIStyle.AnalyzerFrame()
-        self.analyzer_frame.visible = False
 
-        self.anchor.add(anchor_x="left", anchor_y="top", align_x=40, align_y=-40, child=inventory_box)
         self.anchor.add(anchor_x="center", anchor_y="bottom", align_y=40, child=self.popup_label)
-        self.anchor.add(anchor_x="center", anchor_y="top", align_y=-40, child=self.assessor_label)
-        self.anchor.add(anchor_x="center", anchor_y="top", align_y=-40, child=self.analyzer_frame)
 
     def setup(self):
         self.UIsetup()
@@ -56,8 +47,24 @@ class Level4(arcade.View):
         self.camera_sprites.zoom = 0.8
         self.interactable_sprites = []
         self.text_objects = []
-        self.box_state = None
+        self.alice_measuretype = None
+        self.bob_measuretype = None
+        self.eve_measuretype = None
+        self.alice_text = None
+        self.bob_text = None
+        self.eve_text = None
+        self.currentsend = None
         self.going_next_level = False
+        self.sending_no_stop = False
+        self.final_bit = None
+        self.bitstring4 = [{"GenBit": 1, "AliceMeasure": "LR", "EveMeasure": None, "BobMeasure": "LR"}, {"GenBit": 0, "AliceMeasure": "WB", "EveMeasure": None, "BobMeasure": "LR"},
+                        {"GenBit": 0, "AliceMeasure": "LR", "EveMeasure": None, "BobMeasure": "WB"}, {"GenBit": 1, "AliceMeasure": "LR", "EveMeasure": None, "BobMeasure": "LR"},
+                        {"GenBit": 0, "AliceMeasure": "WB", "EveMeasure": None, "BobMeasure": "WB"}, {"GenBit": 1, "AliceMeasure": "WB", "EveMeasure": None, "BobMeasure": "LR"},
+                        {"GenBit": 1, "AliceMeasure": "LR", "EveMeasure": None, "BobMeasure": "WB"}, {"GenBit": 0, "AliceMeasure": "WB", "EveMeasure": None, "BobMeasure": "WB"}]
+        self.bitstring6 = [{"GenBit": 0, "AliceMeasure": "LR", "EveMeasure": "WB", "BobMeasure": "WB", "FinalBit": None}, {"GenBit": 0, "AliceMeasure": "LR", "EveMeasure": "LR", "BobMeasure": "LR", "FinalBit": None},
+                        {"GenBit": 1, "AliceMeasure": "WB", "EveMeasure": "LR", "BobMeasure": "WB", "FinalBit": 0}, {"GenBit": 1, "AliceMeasure": "WB", "EveMeasure": "LR", "BobMeasure": "LR", "FinalBit": None},
+                        {"GenBit": 1, "AliceMeasure": "LR", "EveMeasure": "WB", "BobMeasure": "LR" , "FinalBit": 1}, {"GenBit": 0, "AliceMeasure": "LR", "EveMeasure": "WB", "BobMeasure": "WB", "FinalBit": None},
+                        {"GenBit": 0, "AliceMeasure": "WB", "EveMeasure": "WB", "BobMeasure": "WB", "FinalBit": None}, {"GenBit": 0, "AliceMeasure": "LR", "EveMeasure": "WB", "BobMeasure": "LR", "FinalBit": 1}]
 
         map_name = "resources/maps/level4.tmx"
         self.tile_map = arcade.load_tilemap(map_name, scaling=1.0)
@@ -65,25 +72,19 @@ class Level4(arcade.View):
         self.wall_list = arcade.SpriteList(use_spatial_hash=True)
         self.info_sprites = self.scene.get_sprite_list("Info")
         self.box_sprites = self.scene.get_sprite_list("Box")
-        self.assessor_sprites = self.scene.get_sprite_list("Assessor")
-        self.analyzer_sprites = self.scene.get_sprite_list("Analyzer")
-        self.door_sprites = self.scene.get_sprite_list("Door")
+        self.evemeasure_sprites = self.scene.get_sprite_list("MeasureEve")
+        self.bobmeasure_sprites = self.scene.get_sprite_list("MeasureBob")
+        self.alicemeasure_sprites = self.scene.get_sprite_list("MeasureAlice")
+        self.sendbutton_sprites = self.scene.get_sprite_list("SendButton")
         self.blocker_sprites = self.scene.get_sprite_list("Blocker")
-        self.shaker_sprites = self.scene.get_sprite_list("Shaker")
         self.finish_sprites = self.scene.get_sprite_list("Finish")
         self.wall_list.extend(self.scene.get_sprite_list("Walls"))
 
         self.wall_list.extend(self.info_sprites)
-        self.wall_list.extend(self.box_sprites)
-        self.wall_list.extend(self.assessor_sprites)
-        self.wall_list.extend(self.door_sprites)
         self.wall_list.extend(self.blocker_sprites)
-        self.wall_list.extend(self.shaker_sprites)
+        self.wall_list.extend(self.sendbutton_sprites)
         self.interactable_sprites.extend(self.info_sprites)
-        self.interactable_sprites.extend(self.box_sprites)
-        self.interactable_sprites.extend(self.assessor_sprites)
-        self.interactable_sprites.extend(self.analyzer_sprites)
-        self.interactable_sprites.extend(self.shaker_sprites)
+        self.interactable_sprites.extend(self.sendbutton_sprites)
 
         self.player_sprite = PlayerCharacter(sheet_path="resources/images/char_spritesheet.png", sprite_width=96, sprite_height=96, scale=0.9, frame_duration=0.12)
         self.scene.add_sprite("Player", self.player_sprite)
@@ -98,21 +99,51 @@ class Level4(arcade.View):
         for obj in door_tptos:
             self.tp_destinations[obj.name] = obj.shape
 
-        shaker_anims = self.scene.get_sprite_list("ShakerAnim")
-        self.shaker_idle_anim = next((s for s in shaker_anims if s.properties.get("name") == "Idle"), None).animation
-        self.shaker_box_anim = next((s for s in shaker_anims if s.properties.get("name") == "Box"), None).animation
-        self.shaker_sbox_anim = next((s for s in shaker_anims if s.properties.get("name") == "SBox"), None).animation
+        door_tptos = self.tile_map.object_lists.get("DoorTPTo")
+        self.door_tpfroms = self.tile_map.object_lists.get("DoorTPFrom")
+        self.tp_destinations = {}
+        for obj in door_tptos:
+            self.tp_destinations[obj.name] = obj.shape
 
-        scaling = self.tile_map.scaling
+        self.tile_tpfroms = self.scene.get_sprite_list("TileTPFrom")
+        tile_tptos = self.tile_map.object_lists.get("TileTPTo")
+        self.tiletp_destinations = {}
+        for obj in tile_tptos:
+            self.tiletp_destinations[obj.name] = obj.shape
+
+        box_anims = self.scene.get_sprite_list("BoxAnim")
+        self.defined_anim = next((s for s in box_anims if s.properties.get("name") == "Defined"), None).animation
+        self.superposition_anim = next((s for s in box_anims if s.properties.get("name") == "Superposition"), None).animation
+        measure_anims = self.scene.get_sprite_list("MeasureAnim")
+        self.LR_anim = next((s for s in measure_anims if s.properties.get("name") == "LR"), None).animation
+        self.WB_anim = next((s for s in measure_anims if s.properties.get("name") == "WB"), None).animation
+
+        self.bit_sprite = []
+        self.alicebit_sprites = {}
+        self.bobbit_sprites = {}
+        self.evebit_sprites = {}
+        self.bitsequence_sprites = {}
+        self.scaling = self.tile_map.scaling
         for layer in self.tile_map.tiled_map.layers:
-            if isinstance(layer, pytiled_parser.layer.ObjectLayer) and layer.name == "Text":
+            if isinstance(layer, pytiled_parser.layer.ObjectLayer) and layer.name in ("Text", "Bit", "BobBitGet", "AliceBitSend", "EveBitSteal", "BitSequence"):
                 for obj in layer.tiled_objects:
                     map_height_px = self.tile_map.height * self.tile_map.tile_height
-                    x = obj.coordinates.x * scaling
-                    y = (map_height_px - obj.coordinates.y) * scaling
+                    x = obj.coordinates.x * self.scaling
+                    y = (map_height_px - obj.coordinates.y) * self.scaling
 
-                    text_ui = UIStyle.make_textobj_label(x, y, obj, scaling)
+                    text_ui = UIStyle.make_textobj_label(x, y, obj, self.scaling)
                     self.text_objects.append(text_ui)
+                    if layer.name == "Bit":
+                        self.bit_sprite.append(obj)
+                        self.bit_sprite.append(text_ui)
+                    elif layer.name == "BobBitGet":
+                        self.bobbit_sprites[obj.name[-1]] = text_ui
+                    elif layer.name == "AliceBitSend":
+                        self.alicebit_sprites[obj.name[-1]] = text_ui
+                    elif layer.name == "EveBitSteal":
+                        self.evebit_sprites[obj.name[-1]] = text_ui
+                    elif layer.name == "BitSequence":
+                        self.bitsequence_sprites[obj.name[-1]] = text_ui
         
         self.physics_engine = arcade.PhysicsEngineSimple(self.player_sprite, walls=self.wall_list)
 
@@ -172,99 +203,146 @@ class Level4(arcade.View):
             self.popup_label.set_font_size(closest_sprite.properties.get("size", 20))
             self.popup_label.visible = True
 
-        elif closest_sprite in self.box_sprites:
-            self.window.sound_manager.play("pick_up", self.window.sfx_volume)
-            self.interactable_sprites.remove(closest_sprite)
-            closest_sprite.remove_from_sprite_lists()
-            self.box_state = closest_sprite.properties.get("initial")
-            self.inventory_frame.change_state("box" if self.box_state in (0, 1) else "sbox", "Magic Box")
-
-        elif closest_sprite in self.analyzer_sprites:
-            if self.analyzer_frame.visible:
-                self.analyzer_frame.visible = False
+        elif closest_sprite in self.sendbutton_sprites:
+            if self.sending_no_stop:
                 return
 
-            self.window.sound_manager.play("analyze", self.window.sfx_volume)
-            left_probabilities = ("100%", "0%", "50%")
-            right_probabilities = ("0%", "100%", "50%")
-            states = ("Defined", "Defined", "Superposition")
+            self.window.sound_manager.play("select", self.window.sfx_volume)
+            if closest_sprite.properties.get("name")[-1] in ("1", "2"):
+                for i in range(len(self.blocker_sprites) - 1, -1, -1):
+                    if self.blocker_sprites[i].properties.get("name")[-1] == closest_sprite.properties.get("name")[-1]:
+                        self.blocker_sprites[i].remove_from_sprite_lists()
 
-            if self.box_state == None:
-                self.analyzer_frame.label2.text = "Left Probability: N/A  Right Probability: N/A"
-                self.analyzer_frame.label3.text = "Determined State: Box Not Found!"
+            if closest_sprite.properties.get("name")[-1] == "4":
+                self.sending_no_stop = True
+                self.send_bit(0, closest_sprite, self.bitstring4, 0)
+            elif closest_sprite.properties.get("name")[-1] == "6":
+                self.sending_no_stop = True
+                self.send_bit(0, closest_sprite, self.bitstring6, 0)
             else:
-                self.analyzer_frame.label2.text = f"Left Probability: {left_probabilities[self.box_state]:<4} Right Probability: {right_probabilities[self.box_state]}"
-                self.analyzer_frame.label3.text = f"Determined State: {states[self.box_state]}"
-            self.analyzer_frame.visible = True
-
-        elif closest_sprite in self.assessor_sprites:
-            if self.box_state == closest_sprite.properties.get("accept"):
-                self.window.sound_manager.play("success", self.window.sfx_volume)
-                if closest_sprite.properties.get("delete"):
-                    self.inventory_frame.change_state(None, "No Item")
-                    self.box_state = None
-                index = closest_sprite.properties.get("name")[-1]
-                if closest_sprite.properties.get("door"):
-                    for door_sprite in self.door_sprites:
-                        if door_sprite.properties.get("name")[-1] == index:
-                            door_sprite.remove_from_sprite_lists()
-                            return
-                else:
-                    for i in range(len(self.blocker_sprites) - 1, -1, -1):
-                        if self.blocker_sprites[i].properties.get("name")[-1] == index:
-                            self.blocker_sprites[i].remove_from_sprite_lists()
-
-        elif closest_sprite in self.shaker_sprites:
-            if self.box_state == None:
-                return
-
-            self.window.sound_manager.play("shake", self.window.sfx_volume)
-            new_state = 0 if self.box_state == 2 else 2
-            self.box_state = None
-            self.inventory_frame.change_state(None, "No Item")
-            if new_state == 2:
-                closest_sprite.animation = self.shaker_box_anim
-            else:
-                closest_sprite.animation = self.shaker_sbox_anim
-            closest_sprite.time = 0.0
-            closest_sprite.update_animation(0)
-            arcade.schedule_once(lambda dt: self.finish_shake(dt, new_state, closest_sprite), 1)
-
-    def finish_shake(self, delta_time, new_state, shaker_sprite):
-        self.box_state = new_state
-        new_state_text = "sbox" if new_state == 2 else "box"
-        self.inventory_frame.change_state(new_state_text, "Magic Box")
-        shaker_sprite.animation = self.shaker_idle_anim
-        shaker_sprite.time = 0.0
-        shaker_sprite.update_animation(0)
-
-    def check_assessor_proximity(self):
-        min_dist = 80
-        assessor_sprite = None
-        for sprite in self.assessor_sprites:
-            if arcade.get_distance_between_sprites(self.player_sprite, sprite) < min_dist:
-                assessor_sprite = sprite
-                break
-        if assessor_sprite == None:
-            if self.assessor_label.visible:
-                self.assessor_label.visible = False
-        elif not self.assessor_label.visible:
-            accepted_state = "Defined" if assessor_sprite.properties.get("accept") in (0, 1) else "Superposition"
-            self.assessor_label.text = f"Accepting Magic Box in {accepted_state} State only!"
-            self.assessor_label.visible = True
-
-    def check_analyzer_proximity(self):
-        min_dist = 90
-        for sprite in self.analyzer_sprites:
-            if arcade.get_distance_between_sprites(self.player_sprite, sprite) < min_dist:
-                return
-        self.analyzer_frame.visible = False
+                self.send_bit(0, closest_sprite)
 
     def check_door_tp_proximity(self):
         min_dist = 10
         for obj in self.door_tpfroms:
             if arcade.math.get_distance(self.player_sprite.center_x, self.player_sprite.center_y, obj.shape[0], obj.shape[1]) < min_dist:
                 self.player_sprite.position = self.tp_destinations[obj.name]
+
+    def send_bit(self, delta_time, sender, bitstring = None, currbit = 0):
+        id = sender.properties.get("name")[-1]
+
+        if bitstring is None:
+            generated_bit = randint(0, 1)
+            if id == "1":
+                self.bit_sprite[0].properties["bit"] = generated_bit
+                self.currentsend = self.bit_sprite[1]
+                self.currentsend.visible = True
+                self.currentsend.text = str(generated_bit)
+                self.currentsend.x = self.bit_sprite[0].properties["original1"] * self.scaling
+                self.bit_sprite[0].properties["move1"] = True
+            else:
+                self.currentsend = next((s for s in self.box_sprites if s.properties["name"][-1] == id), None)
+                self.currentsend.properties["hidden"] = False
+                self.currentsend.properties["bit"] = generated_bit
+                self.currentsend.center_x = self.currentsend.properties["original1"] + (self.currentsend.width / 2)
+                self.currentsend.properties["move1"] = True
+
+            alice_measuresprite = next((s for s in self.alicemeasure_sprites if s.properties.get("name")[-1] == id), None)
+            bob_measuresprite = next((s for s in self.bobmeasure_sprites if s.properties.get("name")[-1] == id), None)
+            eve_measuresprite = next((s for s in self.evemeasure_sprites if s.properties.get("name")[-1] == id), None)
+            self.alice_measuretype = alice_measuresprite.properties.get("basis") if alice_measuresprite is not None else None
+            self.bob_measuretype = bob_measuresprite.properties.get("basis") if bob_measuresprite is not None else None
+            self.eve_measuretype = eve_measuresprite.properties.get("basis") if eve_measuresprite is not None else None
+            self.alice_text = next((s for i, s in self.alicebit_sprites.items() if i == id), None)
+            self.bob_text = next((s for i, s in self.bobbit_sprites.items() if i == id), None)
+            self.eve_text = next((s for i, s in self.evebit_sprites.items() if i == id), None)
+            self.alice_text.text = str(generated_bit)
+            self.bob_text.text = "?"
+            self.eve_text.text = "?"
+
+            if sender.properties.get("randomAlice"):
+                chosen_basis = ("LR", "WB")[randint(0, 1)]
+                self.alice_measuretype = chosen_basis
+                alice_measuresprite.animation = self.LR_anim if chosen_basis == "LR" else self.WB_anim
+            if sender.properties.get("randomBob"):
+                chosen_basis = ("LR", "WB")[randint(0, 1)]
+                self.bob_measuretype = chosen_basis
+                bob_measuresprite.animation = self.LR_anim if chosen_basis == "LR" else self.WB_anim
+            if sender.properties.get("randomEve"):
+                chosen_basis = ("LR", "WB")[randint(0, 1)]
+                self.eve_measuretype = chosen_basis
+                eve_measuresprite.animation = self.LR_anim if chosen_basis == "LR" else self.WB_anim
+
+            if self.alice_measuretype == "LR":
+                self.currentsend.animation = self.defined_anim
+            elif self.alice_measuretype == "WB":
+                self.currentsend.animation = self.superposition_anim
+
+        else:
+            generated_bit = bitstring[currbit]["GenBit"]
+            self.currentsend = next((s for s in self.box_sprites if s.properties["name"][-1] == id), None)
+            self.currentsend.properties["hidden"] = False
+            self.currentsend.properties["bit"] = generated_bit
+            self.currentsend.center_x = self.currentsend.properties["original1"] + (self.currentsend.width / 2)
+            self.currentsend.properties["move1"] = True
+
+            alice_measuresprite = next((s for s in self.alicemeasure_sprites if s.properties.get("name")[-1] == id), None)
+            bob_measuresprite = next((s for s in self.bobmeasure_sprites if s.properties.get("name")[-1] == id), None)
+            eve_measuresprite = next((s for s in self.evemeasure_sprites if s.properties.get("name")[-1] == id), None)
+            self.alice_measuretype = bitstring[currbit]["AliceMeasure"]
+            self.bob_measuretype = bitstring[currbit]["BobMeasure"]
+            self.eve_measuretype = bitstring[currbit]["EveMeasure"]
+            self.alice_text = next((s for i, s in self.alicebit_sprites.items() if i == id), None)
+            self.bob_text = next((s for i, s in self.bobbit_sprites.items() if i == id), None)
+            self.eve_text = next((s for i, s in self.evebit_sprites.items() if i == id), None)
+            self.bitsequence_text = next((s for i, s in self.bitsequence_sprites.items() if i == id), None)
+            self.alice_text.text = str(generated_bit)
+            self.bob_text.text = "?"
+            self.eve_text.text = "?"
+            self.bitsequence_text.text = f"{currbit + 1}/{len(bitstring)}"
+
+            alice_measuresprite.animation = self.LR_anim if self.alice_measuretype == "LR" else self.WB_anim
+            bob_measuresprite.animation = self.LR_anim if self.bob_measuretype == "LR" else self.WB_anim
+            if self.eve_measuretype is not None:
+                eve_measuresprite.animation = self.LR_anim if self.eve_measuretype == "LR" else self.WB_anim
+
+            if self.alice_measuretype == "LR":
+                self.currentsend.animation = self.defined_anim
+            elif self.alice_measuretype == "WB":
+                self.currentsend.animation = self.superposition_anim
+
+            if bitstring == self.bitstring6:
+                self.final_bit = bitstring[currbit]["FinalBit"]
+
+            if currbit < len(bitstring) - 1:
+                if bitstring == self.bitstring4:
+                    arcade.schedule_once(lambda dt: self.send_bit(dt, sender, bitstring, currbit + 1), 3)
+                else:
+                    arcade.schedule_once(lambda dt: self.send_bit(dt, sender, bitstring, currbit + 1), 4.5)
+            else:
+                arcade.schedule_once(lambda dt: self.allow_send(dt), 2)
+
+    def allow_send(self, delta_time):
+        self.sending_no_stop = False
+    
+    def eve_steal(self, properties, isbox):
+        if self.eve_measuretype != None:
+            properties["bit"] = randint(0, 1) if self.eve_measuretype != self.alice_measuretype else properties["bit"]
+            if isbox:
+                self.currentsend.animation = self.defined_anim if self.eve_measuretype == "LR" else self.superposition_anim
+        self.eve_text.text = properties["bit"]
+        properties["move2"] = True
+
+    def bob_get(self, properties, isbox):
+        if self.eve_measuretype == None:
+            properties["bit"] = randint(0, 1) if self.alice_measuretype != self.bob_measuretype else properties["bit"]
+        else:
+            properties["bit"] = randint(0, 1) if self.eve_measuretype != self.bob_measuretype else properties["bit"]
+        if self.final_bit is not None:
+            properties["bit"] = self.final_bit
+        self.bob_text.text = properties["bit"]
+        if isbox:
+            self.currentsend.animation = self.defined_anim if self.bob_measuretype == "LR" else self.superposition_anim
 
     def complete_level(self):
         self.level_won = True
@@ -298,13 +376,51 @@ class Level4(arcade.View):
 
             if not self.level_won:
                 self.scene.update_animation(delta_time)
+                for sprite in self.box_sprites:
+                    if sprite.properties.get("hidden", True):
+                        sprite.alpha = 0
+                    else:
+                        sprite.alpha = 255
                 self.check_interactions()
-                self.check_assessor_proximity()
                 self.check_door_tp_proximity()
-                if self.analyzer_frame.visible:
-                    self.check_analyzer_proximity()
+                if sprites := arcade.check_for_collision_with_list(self.player_sprite, self.tile_tpfroms):
+                    self.player_sprite.position = self.tiletp_destinations[sprites[0].properties.get("name")]
+                    self.window.sound_manager.play("wrong", self.window.sfx_volume)
                 if arcade.check_for_collision_with_list(self.player_sprite, self.finish_sprites):
                     self.complete_level()
+
+            if self.currentsend is not None:
+                if self.currentsend == self.bit_sprite[1]:
+                    properties = self.bit_sprite[0].properties
+                    if properties["move1"]:
+                        self.bit_sprite[1].x += properties["speed"] * self.scaling * delta_time
+                        if self.bit_sprite[1].x >= (properties["original1"] + properties["offset1"]) * self.scaling:
+                            self.bit_sprite[1].x = (properties["original1"] + properties["offset1"]) * self.scaling
+                            properties["move1"] = False
+                            self.eve_steal(properties, False)
+
+                    elif properties["move2"]:
+                        self.bit_sprite[1].x += properties["speed"] * self.scaling * delta_time
+                        if self.bit_sprite[1].x >= (properties["original2"] + properties["offset2"]) * self.scaling:
+                            self.bit_sprite[1].x = (properties["original2"] + properties["offset2"]) * self.scaling
+                            properties["move2"] = False
+                            self.bob_get(properties, False)
+
+                else:
+                    properties = self.currentsend.properties
+                    if properties["move1"]:
+                        self.currentsend.center_x += properties["speed"] * delta_time
+                        if self.currentsend.center_x - (self.currentsend.width / 2) >= properties["original1"] + properties["offset1"]:
+                            self.currentsend.center_x = properties["original1"] + properties["offset1"] + (self.currentsend.width / 2)
+                            properties["move1"] = False
+                            self.eve_steal(properties, True)
+
+                    elif properties["move2"]:
+                        self.currentsend.center_x += properties["speed"] * delta_time
+                        if self.currentsend.center_x - (self.currentsend.width / 2) >= properties["original2"] + properties["offset2"]:
+                            self.currentsend.center_x = properties["original2"] + properties["offset2"] + (self.currentsend.width / 2)
+                            properties["move2"] = False
+                            self.bob_get(properties, True)
 
             self.scroll_to_player()
 
@@ -331,7 +447,6 @@ class Level4(arcade.View):
             self.interacting = True
         elif key == arcade.key.SPACE:
             self.popup_label.visible = False
-            self.analyzer_frame.visible = False
 
     def scroll_to_player(self):
         position = (self.player_sprite.center_x, self.player_sprite.center_y)

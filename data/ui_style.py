@@ -140,8 +140,8 @@ class EntangledAnalyzerFrame(UIBoxLayout):
         super().__init__()
         self.background_color = arcade.color.DARK_SLATE_BLUE
         self.label1 = UILabel(text="Magic Box State Analyzer (Alice and Bob)", font_name=("Liberation Mono", "Arial"), font_size=20)
-        self.label2 = UILabel(text="Alice | P(Left): ? P(Right): ? P(White): ? P(Black): ?", font_name=("Liberation Mono", "Arial"), font_size=20)
-        self.label3 = UILabel(text="Bob | P(Left): ? P(Right): ? P(White): ? P(Black): ?", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label2 = UILabel(text="Alice | P(Left): 50% P(Right): 50% P(White): 50% P(Black): 50%", font_name=("Liberation Mono", "Arial"), font_size=20)
+        self.label3 = UILabel(text="Bob   | P(Left): 50% P(Right): 50% P(White): 50% P(Black): 50%", font_name=("Liberation Mono", "Arial"), font_size=20)
         self.label4 = UILabel(text="Determined State: Entangled", font_name=("Liberation Mono", "Arial"), font_size=20)
         self.label1.with_padding(top=10)
         self.label2.with_padding(top=10)
