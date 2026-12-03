@@ -1,11 +1,11 @@
 {
     "Completions": [
-        true,
-        true,
-        true,
-        true,
+        false,
+        false,
+        false,
+        false,
         false
     ],
-    "sfx_volume": 0.5125,
-    "music_volume": 0.528125
+    "sfx_volume": 0.5,
+    "music_volume": 0.5
 }

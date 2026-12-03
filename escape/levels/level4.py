@@ -1,10 +1,10 @@
 import arcade
 import pytiled_parser
 import data.ui_style as UIStyle
-from arcade.gui import UIManager, UIAnchorLayout, UIBoxLayout
+from arcade.gui import UIManager, UIAnchorLayout
 from data.player_sprite import PlayerCharacter
 from random import randint
-#from escape.levels.level5 import Level5
+from escape.levels.level5 import Level5
 
 class Level4(arcade.View):
     def __init__(self, level_select_view):
@@ -358,9 +358,9 @@ class Level4(arcade.View):
         @win_frame.button1.event("on_click")
         def on_click_next_level_button(event):
             self.going_next_level = True
-            #level5_view = Level5(self.level_select_view)
-            #self.window.show_view(level5_view)
-            #level5_view.setup()
+            level5_view = Level5(self.level_select_view)
+            self.window.show_view(level5_view)
+            level5_view.setup()
         
         @win_frame.button2.event("on_click")
         def on_click_go_back_button(event):

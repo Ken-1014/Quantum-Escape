@@ -928,7 +928,7 @@
   <object id="147" name="Info3" gid="1" x="4480" y="1280" width="64" height="64">
    <properties>
     <property name="size" type="int" value="20"/>
-    <property name="text" value="Notice how all probabilities are 50% when the boxes are in entangled state? Then, what happens when we try to measure them?"/>
+    <property name="text" value="Notice how the probabilities are unknown when the boxes are in entangled state? That is because we cannot assume a superposition state. Then, what happens when we try to measure them?"/>
    </properties>
   </object>
   <object id="154" name="Info4" gid="31" x="5056" y="960" width="64" height="64">
