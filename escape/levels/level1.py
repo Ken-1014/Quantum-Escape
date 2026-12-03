@@ -253,6 +253,13 @@ class Level1(arcade.View):
             self.assessor_label.text = f"Accepting Magic Box in {accepted_state} State only!"
             self.assessor_label.visible = True
 
+    def check_info_proximity(self):
+        min_dist = 80
+        for sprite in self.info_sprites:
+            if arcade.get_distance_between_sprites(self.player_sprite, sprite) < min_dist:
+                return
+        self.popup_label.visible = False
+
     def check_analyzer_proximity(self):
         min_dist = 90
         for sprite in self.analyzer_sprites:
@@ -303,6 +310,8 @@ class Level1(arcade.View):
                 self.check_door_tp_proximity()
                 if self.analyzer_frame.visible:
                     self.check_analyzer_proximity()
+                if self.popup_label.visible:
+                    self.check_info_proximity()
                 if arcade.check_for_collision_with_list(self.player_sprite, self.finish_sprites):
                     self.complete_level()
 
@@ -327,11 +336,10 @@ class Level1(arcade.View):
             self.left_pressed = False
         elif key == arcade.key.D:
             self.right_pressed = False
-        elif key == arcade.key.E:
-            self.interacting = True
-        elif key == arcade.key.SPACE:
+        elif key == arcade.key.E or key == arcade.key.SPACE:
             self.popup_label.visible = False
             self.analyzer_frame.visible = False
+            self.interacting = True
 
     def scroll_to_player(self):
         position = (self.player_sprite.center_x, self.player_sprite.center_y)

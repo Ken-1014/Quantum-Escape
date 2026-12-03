@@ -763,7 +763,7 @@
 v</text>
   </object>
   <object id="16" name="Text1" x="1331.17" y="915.833" width="347" height="171">
-   <text fontfamily="Ubuntu Mono" pixelsize="30" wrap="1" color="#00e6ff" bold="1" halign="center" valign="center">Press E to interact with me!
+   <text fontfamily="Ubuntu Mono" pixelsize="30" wrap="1" color="#00e6ff" bold="1" halign="center" valign="center">Press E or Space to interact with me!
 |
 v</text>
   </object>

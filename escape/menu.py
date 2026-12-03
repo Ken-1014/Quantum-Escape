@@ -79,7 +79,7 @@ class Controls(arcade.View):
         return_ = UIStyle.AdjustedFlatButton(text="Return", width=320, style=UIStyle.button_style)
         self.grid = UIGridLayout(column_count=2, row_count=3, horizontal_spacing=30, vertical_spacing=40)
 
-        controls_info = ("WASD", "Move Character", "E", "Interact with Objects", "Spacebar", "Close Dialogue")
+        controls_info = ("WASD", "Move Character", "E/Space", "Interact & Close Text")
         for i, line in enumerate(controls_info):
             width = 160 if (i % 2 == 0) else 400
             label = UIStyle.make_styled_label(1, line, width, 80, 20, 18)

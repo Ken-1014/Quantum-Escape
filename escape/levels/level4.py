@@ -222,6 +222,13 @@ class Level4(arcade.View):
             else:
                 self.send_bit(0, closest_sprite)
 
+    def check_info_proximity(self):
+        min_dist = 80
+        for sprite in self.info_sprites:
+            if arcade.get_distance_between_sprites(self.player_sprite, sprite) < min_dist:
+                return
+        self.popup_label.visible = False
+
     def check_door_tp_proximity(self):
         min_dist = 10
         for obj in self.door_tpfroms:
@@ -383,6 +390,8 @@ class Level4(arcade.View):
                         sprite.alpha = 255
                 self.check_interactions()
                 self.check_door_tp_proximity()
+                if self.popup_label.visible:
+                    self.check_info_proximity()
                 if sprites := arcade.check_for_collision_with_list(self.player_sprite, self.tile_tpfroms):
                     self.player_sprite.position = self.tiletp_destinations[sprites[0].properties.get("name")]
                     self.window.sound_manager.play("wrong", self.window.sfx_volume)
@@ -443,10 +452,9 @@ class Level4(arcade.View):
             self.left_pressed = False
         elif key == arcade.key.D:
             self.right_pressed = False
-        elif key == arcade.key.E:
-            self.interacting = True
-        elif key == arcade.key.SPACE:
+        elif key == arcade.key.E or key == arcade.key.SPACE:
             self.popup_label.visible = False
+            self.interacting = True
 
     def scroll_to_player(self):
         position = (self.player_sprite.center_x, self.player_sprite.center_y)

@@ -22,7 +22,7 @@ class EscapeGame(arcade.Window):
 
         self.menu_music = arcade.load_sound("resources/music/menu.mp3", streaming=False)
         self.level1_music = arcade.load_sound("resources/music/level1.ogg", streaming=False)
-        self.level2_music = arcade.load_sound("resources/music/level2.ogg", streaming=False)
+        self.level2_music = arcade.load_sound("resources/music/level2.mp3", streaming=False)
         self.level3_music = arcade.load_sound("resources/music/level3.ogg", streaming=False)
         self.level4_music = arcade.load_sound("resources/music/level4.ogg", streaming=False)
         self.level5_music = arcade.load_sound("resources/music/level5.ogg", streaming=False)
