@@ -1,4 +1,5 @@
 import arcade
+from escape.utility.paths import get_resource
 
 FACE_DOWN = 0
 FACE_LEFT = 1
@@ -6,7 +7,7 @@ FACE_RIGHT = 2
 FACE_UP = 3
 class PlayerCharacter(arcade.Sprite):
     def __init__(self, sheet_path, sprite_width, sprite_height, scale = 1.0, frame_duration = 0.15):
-        sprite_sheet = arcade.load_spritesheet(sheet_path)
+        sprite_sheet = arcade.load_spritesheet(get_resource(sheet_path))
         all_textures = sprite_sheet.get_texture_grid(
             size=(sprite_width, sprite_height),
             columns=3,

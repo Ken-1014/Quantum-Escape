@@ -1,5 +1,6 @@
 import arcade
 from arcade.gui import UIFlatButton, UILabel, UIImage, UIBoxLayout, UITextArea
+from escape.utility.paths import get_resource
 
 arcade.load_font(":resources:/fonts/ttf/Kenney/Kenney_Future_Narrow.ttf")
 arcade.load_font(":resources:/fonts/ttf/Liberation/Liberation_Mono_Regular.ttf")
@@ -85,8 +86,8 @@ class InventoryFrame(UIBoxLayout):
         super().__init__()
         self.background_color = arcade.color.DARK_SLATE_BLUE
 
-        box_frames = [arcade.load_texture(f"resources/images/boxanim1/box{i}.png") for i in range(1, 5)]
-        sbox_frames = [arcade.load_texture(f"resources/images/boxanim2/sbox{i}.png" ) for i in range(1, 5)]
+        box_frames = [arcade.load_texture(get_resource(f"resources/images/boxanim1/box{i}.png")) for i in range(1, 5)]
+        sbox_frames = [arcade.load_texture(get_resource(f"resources/images/boxanim2/sbox{i}.png")) for i in range(1, 5)]
 
         self.anim_widget = AnimatedUIImage(animations={"box": box_frames, "sbox": sbox_frames,}, initial_state=None, frame_duration=0.2, width=64, height=64)
         self.status_label = UILabel(text="No Item", font_name=("Liberation Mono", "Arial"), font_size=12)

@@ -1,10 +1,11 @@
 import arcade
 import cv2
 from PIL import Image
+from escape.utility.paths import get_resource
 
 class ArcadeVideoPlayer:
     def __init__(self, video_path):
-        self.cap = cv2.VideoCapture(video_path)
+        self.cap = cv2.VideoCapture(get_resource(video_path))
         self.texture = None
         self.fps = self.cap.get(cv2.CAP_PROP_FPS) or 30
         self.frame_delay = 1.0 / self.fps

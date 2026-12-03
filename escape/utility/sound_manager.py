@@ -1,5 +1,5 @@
 from random import uniform
-from pathlib import Path
+from escape.utility.paths import get_resource
 import arcade
 
 class SoundManager:
@@ -9,10 +9,10 @@ class SoundManager:
         self.load_sounds("resources/sounds")
 
     def load_sounds(self, folder_path):
-        for file in Path(folder_path).glob("*.wav"):
+        for file in get_resource(folder_path).glob("*.wav"):
             self.sounds[file.stem] = arcade.load_sound(file, streaming=False)
 
-        for file in Path(folder_path).glob("*.mp3"):
+        for file in get_resource(folder_path).glob("*.mp3"):
             self.sounds[file.stem] = arcade.load_sound(file, streaming=False)
 
     def play(self, key, volume = 0.5, pitch_variance = 0.0):

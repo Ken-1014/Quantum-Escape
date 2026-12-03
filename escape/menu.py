@@ -1,7 +1,8 @@
 import arcade
-import data.ui_style as UIStyle
+import escape.utility.ui_style as UIStyle
 from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout, UIImage, UISlider
 from escape.level_select import LevelSelectView
+from escape.utility.paths import get_resource
 
 class MainMenu(arcade.View):
     def __init__(self):
@@ -14,7 +15,7 @@ class MainMenu(arcade.View):
         options = UIStyle.AdjustedFlatButton(text="Options", width=320, style=UIStyle.button_style)
         exit = UIStyle.AdjustedFlatButton(text="Exit", width=320, style=UIStyle.button_style)
         self.grid = UIGridLayout(column_count=1, row_count=5, horizontal_spacing=0, vertical_spacing=30)
-        title_texture = arcade.load_texture("resources/images/title.png")
+        title_texture = arcade.load_texture(get_resource("resources/images/title.png"))
         title = UIImage(texture=title_texture, width=1007, height=68)
 
         self.grid.add(play, column=0, row=0)
@@ -85,7 +86,7 @@ class Controls(arcade.View):
             label = UIStyle.make_styled_label(1, line, width, 80, 20, 18)
             self.grid.add(label, column=i%2, row=i//2)
 
-        game_controls_texture = arcade.load_texture("resources/images/game_controls.png")
+        game_controls_texture = arcade.load_texture(get_resource("resources/images/game_controls.png"))
         title = UIImage(texture=game_controls_texture, width=1007, height=68)
 
         self.anchor = self.manager.add(UIAnchorLayout())
@@ -133,7 +134,7 @@ class Tutorial(arcade.View):
             label = UIStyle.make_styled_label(1, line, width, 60, 18, 12)
             self.grid.add(label, column=0, row=i)
 
-        tutorial_texture = arcade.load_texture("resources/images/tutorial.png")
+        tutorial_texture = arcade.load_texture(get_resource("resources/images/tutorial.png"))
         title = UIImage(texture=tutorial_texture, width=503, height=96)
 
         self.anchor = self.manager.add(UIAnchorLayout())
@@ -184,7 +185,7 @@ class Options(arcade.View):
         self.grid.add(sfx_label, column=0, row=2)
         self.grid.add(sfx_slider, column=1, row=2)
 
-        options_texture = arcade.load_texture("resources/images/options.png")
+        options_texture = arcade.load_texture(get_resource("resources/images/options.png"))
         title = UIImage(texture=options_texture, width=503, height=119)
 
         self.anchor = self.manager.add(UIAnchorLayout())

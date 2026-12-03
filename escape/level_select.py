@@ -1,6 +1,7 @@
 import arcade
-import data.ui_style as UIStyle
+import escape.utility.ui_style as UIStyle
 from arcade.gui import UIManager, UIGridLayout, UIAnchorLayout, UIImage
+from escape.utility.paths import get_resource
 from escape.levels.level1 import Level1
 from escape.levels.level2 import Level2
 from escape.levels.level3 import Level3
@@ -20,7 +21,7 @@ class LevelSelectView(arcade.View):
         self.level5 = UIStyle.AdjustedFlatButton(text="Level 5: The Unwinnable? Game", width=640, style=UIStyle.button_style)
         return_ = UIStyle.AdjustedFlatButton(text="Return", width=320, style=UIStyle.button_style)
         self.grid = UIGridLayout(column_count=1, row_count=5, horizontal_spacing=0, vertical_spacing=30)
-        level_select_texture = arcade.load_texture("resources/images/level_select.png")
+        level_select_texture = arcade.load_texture(get_resource("resources/images/level_select.png"))
         level_select_title = UIImage(texture=level_select_texture, width=918, height=93)
 
         self.grid.add(self.level1, column=0, row=0)

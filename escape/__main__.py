@@ -1,14 +1,9 @@
-try:
-    import escape.menu as menu
-    from escape.video_player import ArcadeVideoPlayer
-except ImportError:
-    print("\033[33mPlease run the following from the root directory:\x1b[0m python -m escape")
-    exit()
-
+import escape.menu as menu
+from escape.video_player import ArcadeVideoPlayer
 import arcade
-from data.sound_manager import SoundManager
-from data.data_manager import DataManager
-from pathlib import Path
+from escape.utility.sound_manager import SoundManager
+from escape.utility.data_manager import DataManager
+from escape.utility.paths import get_resource
 from arcade.gui import UIManager, UIAnchorLayout, UITextureToggle
 
 class EscapeGame(arcade.Window):
@@ -20,12 +15,12 @@ class EscapeGame(arcade.Window):
         self.manager = UIManager()
         self.manager.enable()
 
-        self.menu_music = arcade.load_sound("resources/music/menu.mp3", streaming=False)
-        self.level1_music = arcade.load_sound("resources/music/level1.ogg", streaming=False)
-        self.level2_music = arcade.load_sound("resources/music/level2.mp3", streaming=False)
-        self.level3_music = arcade.load_sound("resources/music/level3.ogg", streaming=False)
-        self.level4_music = arcade.load_sound("resources/music/level4.ogg", streaming=False)
-        self.level5_music = arcade.load_sound("resources/music/level5.ogg", streaming=False)
+        self.menu_music = arcade.load_sound(get_resource("resources/music/menu.mp3"), streaming=False)
+        self.level1_music = arcade.load_sound(get_resource("resources/music/level1.ogg"), streaming=False)
+        self.level2_music = arcade.load_sound(get_resource("resources/music/level2.mp3"), streaming=False)
+        self.level3_music = arcade.load_sound(get_resource("resources/music/level3.ogg"), streaming=False)
+        self.level4_music = arcade.load_sound(get_resource("resources/music/level4.ogg"), streaming=False)
+        self.level5_music = arcade.load_sound(get_resource("resources/music/level5.ogg"), streaming=False)
 
         self.sfx_volume = self.data_manager.get("sfx_volume")
         self.music_volume = self.data_manager.get("music_volume")

@@ -1,28 +1,23 @@
 import json
-from pathlib import Path
+from escape.utility.paths import get_save
 
 class DataManager:
     def __init__(self):
-        self.filepath = Path("data/game_data.json")
+        self.filepath = get_save("data/game_data.json")
         self.default_data = {
             "Completions": [False, False, False, False, False],
             "sfx_volume": 0.5,
             "music_volume": 0.5
         }
-        
+
         if not self.filepath.exists():
             self.save(self.default_data)
 
     def load(self):
-        try:
-            with self.filepath.open("r", encoding="utf-8") as f:
-                return json.load(f)
-        except json.JSONDecodeError:
-            return {}
+        return json.loads(self.filepath.read_text(encoding="utf-8"))
 
     def save(self, data):
-        with self.filepath.open("w", encoding="utf-8") as f:
-            json.dump(data, f, indent=4)
+        self.filepath.write_text(json.dumps(data, indent=4), encoding="utf-8")
 
     def get(self, key, default = None):
         return self.load().get(key, default)

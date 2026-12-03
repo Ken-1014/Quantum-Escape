@@ -1,9 +1,10 @@
 import arcade
 import pytiled_parser
-import data.ui_style as UIStyle
+import escape.utility.ui_style as UIStyle
 from arcade.gui import UIManager, UIAnchorLayout
-from data.player_sprite import PlayerCharacter
+from escape.utility.player_sprite import PlayerCharacter
 from random import randint
+from escape.utility.paths import get_resource
 from escape.levels.level4 import Level4
 
 class Level3(arcade.View):
@@ -65,7 +66,7 @@ class Level3(arcade.View):
         self.going_next_level = False
 
         map_name = "resources/maps/level3.tmx"
-        self.tile_map = arcade.load_tilemap(map_name, scaling=1.0)
+        self.tile_map = arcade.load_tilemap(get_resource(map_name), scaling=1.0)
         self.scene = arcade.Scene.from_tilemap(self.tile_map)
         self.wall_list = arcade.SpriteList(use_spatial_hash=True)
         self.info_sprites = self.scene.get_sprite_list("Info")
