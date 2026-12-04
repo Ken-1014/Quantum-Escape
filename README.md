@@ -1,4 +1,4 @@
-# CCST9077-Project
+# Quantum Escape
 Quantum Escape is an interactive puzzle game that teaches you about quantum mechanics.
 No prerequisites knowledge is required! Anyone can enjoy this game.
 
